@@ -50,9 +50,10 @@ export function Projects() {
               >
                 {/* Project Image */}
                 <div className="relative h-56 overflow-hidden">
-                  <img 
-                    src={project.image} 
+                  <img
+                    src={project.image}
                     alt={project.title}
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
@@ -68,7 +69,7 @@ export function Projects() {
                   <h3 className="text-2xl font-bold mb-3 dark:text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
                     {project.title}
                   </h3>
-                  
+
                   <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
                     {project.description}
                   </p>

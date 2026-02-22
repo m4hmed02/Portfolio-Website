@@ -33,8 +33,8 @@ export function ProjectsWithFilter() {
     { id: "backend", label: "Backend" }
   ];
 
-  const filteredProjects = activeFilter === "all" 
-    ? projects 
+  const filteredProjects = activeFilter === "all"
+    ? projects
     : projects.filter(p => p.category === activeFilter);
 
   return (
@@ -60,11 +60,10 @@ export function ProjectsWithFilter() {
               <button
                 key={filter.id}
                 onClick={() => setActiveFilter(filter.id)}
-                className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
-                  activeFilter === filter.id
+                className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${activeFilter === filter.id
                     ? "bg-gray-900 dark:bg-white text-white dark:text-gray-900 shadow-lg scale-105"
                     : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-                }`}
+                  }`}
                 style={{ fontFamily: "'Inter', sans-serif" }}
               >
                 {filter.label}
@@ -83,9 +82,10 @@ export function ProjectsWithFilter() {
               >
                 {/* Project Image */}
                 <div className="relative h-56 overflow-hidden">
-                  <img 
-                    src={project.image} 
+                  <img
+                    src={project.image}
                     alt={project.title}
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
@@ -101,7 +101,7 @@ export function ProjectsWithFilter() {
                   <h3 className="text-2xl font-bold mb-3 dark:text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
                     {project.title}
                   </h3>
-                  
+
                   <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
                     {project.description}
                   </p>
