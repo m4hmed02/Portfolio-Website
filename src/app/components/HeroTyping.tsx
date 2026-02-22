@@ -28,7 +28,8 @@ export function HeroTyping() {
               </span>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-200 dark:to-white bg-clip-text text-transparent" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Muhammad Ahmed
+              Muhammad Ahmed<br />
+              <span className="text-3xl md:text-5xl bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">Top MERN Developer</span>
             </h1>
           </motion.div>
 
@@ -40,11 +41,11 @@ export function HeroTyping() {
           >
             <TypeAnimation
               sequence={[
-                'MERN Stack Developer',
+                'Best MERN Developer',
                 2000,
                 'Full Stack Engineer',
                 2000,
-                'React Specialist',
+                'Expert Web Developer',
                 2000,
                 'Backend Developer',
                 2000,
@@ -66,7 +67,7 @@ export function HeroTyping() {
           >
             <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto" style={{ fontFamily: "'Inter', sans-serif" }}>
               Crafting scalable full-stack applications with modern technologies.
-              Specialized in MongoDB, Express.js, React, and Node.js.
+              As a dedicated Web Developer and MERN Stack expert, I specialize in MongoDB, Express.js, React, and Node.js.
             </p>
           </motion.div>
 

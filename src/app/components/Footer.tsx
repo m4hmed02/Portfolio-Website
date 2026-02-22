@@ -10,40 +10,38 @@ export function Footer() {
               <h3 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Muhammad Ahmed
               </h3>
-              <p className="text-gray-400" style={{ fontFamily: "'Inter', sans-serif" }}>
-                MERN Stack Developer
-              </p>
+              Expert MERN Developer & Web Developer
             </div>
 
             <div className="flex gap-6">
-              <a 
-                href="mailto:2704muhammadahmed@gmail.com" 
+              <a
+                href="mailto:2704muhammadahmed@gmail.com"
                 className="w-10 h-10 bg-gray-800 dark:bg-gray-900 rounded-full flex items-center justify-center hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
                 aria-label="Email"
               >
                 <Mail className="w-5 h-5" />
               </a>
-              <a 
-                href="https://wa.me/923115168949" 
-                target="_blank" 
+              <a
+                href="https://wa.me/923115168949"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 bg-gray-800 dark:bg-gray-900 rounded-full flex items-center justify-center hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
                 aria-label="WhatsApp"
               >
                 <MessageCircle className="w-5 h-5" />
               </a>
-              <a 
-                href="https://github.com" 
-                target="_blank" 
+              <a
+                href="https://github.com"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 bg-gray-800 dark:bg-gray-900 rounded-full flex items-center justify-center hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
                 aria-label="GitHub"
               >
                 <Github className="w-5 h-5" />
               </a>
-              <a 
-                href="https://linkedin.com" 
-                target="_blank" 
+              <a
+                href="https://linkedin.com"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 bg-gray-800 dark:bg-gray-900 rounded-full flex items-center justify-center hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
                 aria-label="LinkedIn"

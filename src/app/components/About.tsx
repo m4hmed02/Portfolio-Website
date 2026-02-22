@@ -39,8 +39,8 @@ export function About() {
             About Me
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-400 text-center mb-12 max-w-3xl mx-auto" style={{ fontFamily: "'Inter', sans-serif" }}>
-            I'm a passionate MERN Stack Developer with expertise in building robust and scalable web applications.
-            I specialize in creating seamless user experiences with clean, maintainable code.
+            I'm an expert MERN Developer and passionate Web Developer with a proven track record of building robust, scalable web applications.
+            Whether you need a full-stack solution or a dynamic frontend, I specialize in creating seamless user experiences with clean, maintainable code to help your business grow.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
