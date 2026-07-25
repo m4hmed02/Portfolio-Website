@@ -3,6 +3,7 @@ import "./globals.css";
 import { ThemeProvider } from "./components/ThemeContext";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ahmeddecodes.vercel.app"),
   title: "Muhammad Ahmed | Native Android & Web Developer",
   description:
     "Portfolio of Muhammad Ahmed — a Native Android expert and MERN Stack Developer specializing in Kotlin, Java, React, and Node.js. Building scalable mobile and web applications.",
