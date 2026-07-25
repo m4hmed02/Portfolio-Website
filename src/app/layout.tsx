@@ -21,11 +21,36 @@ export const metadata: Metadata = {
     "Portfolio",
   ],
   authors: [{ name: "Muhammad Ahmed" }],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: "Muhammad Ahmed | Native Android & Web Developer",
     description:
       "Native Android expert and MERN Stack Developer crafting scalable mobile and full-stack applications with modern technologies.",
+    url: "https://ahmeddecodes.vercel.app",
+    siteName: "Muhammad Ahmed Portfolio",
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/logo_dark_theme.png",
+        width: 1200,
+        height: 630,
+        alt: "Muhammad Ahmed - Native Android & Web Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Muhammad Ahmed | Native Android & Web Developer",
+    description:
+      "Native Android expert and MERN Stack Developer crafting scalable mobile and full-stack applications with modern technologies.",
+    images: ["/logo_dark_theme.png"],
   },
 };
 
@@ -34,8 +59,33 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Muhammad Ahmed",
+    url: "https://ahmeddecodes.vercel.app",
+    jobTitle: "Native Android & Web Developer",
+    sameAs: ["https://github.com/m4hmed02"],
+    knowsAbout: [
+      "Android Development",
+      "Kotlin",
+      "Java",
+      "React",
+      "Node.js",
+      "MERN Stack",
+      "Mobile App Development",
+      "Full Stack Development",
+    ],
+  };
+
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body suppressHydrationWarning>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
