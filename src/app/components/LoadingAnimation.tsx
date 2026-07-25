@@ -1,8 +1,13 @@
+"use client";
+
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { useTheme } from "./ThemeContext";
+import Image from "next/image";
 
 export function LoadingAnimation() {
   const [isLoading, setIsLoading] = useState(true);
+  const { theme } = useTheme();
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -25,28 +30,39 @@ export function LoadingAnimation() {
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="mb-6"
+          className="mb-6 flex flex-col items-center justify-center"
         >
-          <h1 className="text-6xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
-            MA
-          </h1>
+          <Image
+            src={theme === "dark" ? "/logo_dark_theme.png" : "/logo_light_theme.png"}
+            alt="Logo"
+            width={120}
+            height={120}
+            priority
+            className={`object-contain `}
+          />
+          {/* Brand Name Text */}
+          <span
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontWeight: 600,
+              display: "inline-block",
+            }}
+            className="text-lg sm:text-xl tracking-tight"
+          >
+            <span className="text-gray-900 dark:text-white">ahmed</span>
+            <span className="bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent">
+              decodes
+            </span>
+          </span>
         </motion.div>
-        
-        <motion.div
-          className="flex gap-2 justify-center"
-        >
+
+        <motion.div className="flex gap-2 justify-center">
           {[0, 1, 2].map((i) => (
             <motion.div
               key={i}
-              className="w-3 h-3 bg-gray-900 dark:bg-white rounded-full"
-              animate={{
-                y: [0, -20, 0],
-              }}
-              transition={{
-                duration: 0.6,
-                repeat: Infinity,
-                delay: i * 0.2,
-              }}
+              className="w-3 h-3 bg-gradient-to-r from-purple-600 to-blue-500 dark:bg-white rounded-full"
+              animate={{ y: [0, -20, 0] }}
+              transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.2 }}
             />
           ))}
         </motion.div>

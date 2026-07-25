@@ -1,10 +1,35 @@
+"use client";
+
 import { motion } from "motion/react";
 import { useState } from "react";
 
 export function CodeShowcase() {
-  const [activeTab, setActiveTab] = useState("react");
+  const [activeTab, setActiveTab] = useState("kotlin");
 
   const codeSnippets = {
+    kotlin: `// Android ViewModel with Coroutines & StateFlow
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+
+class UserViewModel(private val repository: UserRepository) : ViewModel() {
+
+    private val _uiState = MutableStateFlow<UiState>(UiState.Loading)
+    val uiState: StateFlow<UiState> = _uiState
+
+    fun fetchUserData(userId: String) {
+        viewModelScope.launch {
+            try {
+                val user = repository.getUser(userId)
+                _uiState.value = UiState.Success(user)
+            } catch (e: Exception) {
+                _uiState.value = UiState.Error(e.message ?: "An error occurred")
+            }
+        }
+    }
+}`,
     react: `// React Component with Hooks
 import { useState, useEffect } from 'react';
 
@@ -117,6 +142,7 @@ module.exports = mongoose.model('Product', productSchema);`
   };
 
   const tabs = [
+    { id: "kotlin", label: "Kotlin" },
     { id: "react", label: "React" },
     { id: "node", label: "Node.js" },
     { id: "mongodb", label: "MongoDB" }

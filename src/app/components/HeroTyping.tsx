@@ -1,8 +1,31 @@
+"use client";
+
 import { motion } from "motion/react";
 import { ArrowDown, Github, Linkedin, Mail, MessageCircle, Download } from "lucide-react";
 import { TypeAnimation } from 'react-type-animation';
+import { useEffect, useState } from "react";
 
 export function HeroTyping() {
+  const [profile, setProfile] = useState({
+    email: "2704muhammadahmed@gmail.com",
+    whatsapp: "923115168949",
+    github: "https://github.com/m4hmed02",
+    linkedin: "https://www.linkedin.com/in/dev-mahmed/",
+  });
+
+  useEffect(() => {
+    fetch("/api/profile")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.email) setProfile(data);
+      })
+      .catch(() => {});
+  }, []);
+
+  const whatsappLink = profile.whatsapp?.startsWith("http")
+    ? profile.whatsapp
+    : `https://wa.me/${profile.whatsapp?.replace(/\+/g, "").replace(/\s+/g, "")}`;
+
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
@@ -15,18 +38,13 @@ export function HeroTyping() {
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-200/30 dark:bg-purple-900/20 rounded-full blur-3xl"></div>
       </div>
 
-      <div className="container mx-auto px-6 py-20 relative z-10">
+      <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="mb-6">
-              <span className="inline-block px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full text-sm mb-6" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500 }}>
-                👋 Welcome to my portfolio
-              </span>
-            </div>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-200 dark:to-white bg-clip-text text-transparent" style={{ fontFamily: "'Playfair Display', serif" }}>
               Muhammad Ahmed<br />
               <span className="text-3xl md:text-5xl bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">Top MERN Developer</span>
@@ -41,15 +59,15 @@ export function HeroTyping() {
           >
             <TypeAnimation
               sequence={[
-                'Best MERN Developer',
+                'Native Android App Developer',
+                2000,
+                'MERN Stack Web Developer',
+                2000,
+                'Kotlin & Java Mobile App Developer',
                 2000,
                 'Full Stack Engineer',
                 2000,
-                'Expert Web Developer',
-                2000,
                 'Backend Developer',
-                2000,
-                'JavaScript Expert',
                 2000,
               ]}
               wrapper="p"
@@ -66,8 +84,7 @@ export function HeroTyping() {
             transition={{ duration: 0.6, delay: 0.4 }}
           >
             <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto" style={{ fontFamily: "'Inter', sans-serif" }}>
-              Crafting scalable full-stack applications with modern technologies.
-              As a dedicated Web Developer and MERN Stack expert, I specialize in MongoDB, Express.js, React, and Node.js.
+              Crafting scalable mobile and full-stack applications with modern technologies. As a dedicated Native Android expert and MERN Stack Developer, I specialize in Kotlin, Java, MongoDB, Express.js, React, and Node.js.
             </p>
           </motion.div>
 
@@ -116,18 +133,26 @@ export function HeroTyping() {
             transition={{ duration: 0.6, delay: 0.8 }}
             className="flex gap-6 justify-center"
           >
-            <a href="mailto:2704muhammadahmed@gmail.com" aria-label="Send Email" className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:shadow-lg transition-all duration-300">
-              <Mail className="w-5 h-5" />
-            </a>
-            <a href="https://wa.me/923115168949" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:shadow-lg transition-all duration-300">
-              <MessageCircle className="w-5 h-5" />
-            </a>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="View GitHub Profile" className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:shadow-lg transition-all duration-300">
-              <Github className="w-5 h-5" />
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="View LinkedIn Profile" className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:shadow-lg transition-all duration-300">
-              <Linkedin className="w-5 h-5" />
-            </a>
+            {profile.email && (
+              <a href={`mailto:${profile.email}`} aria-label="Send Email" className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:shadow-lg transition-all duration-300">
+                <Mail className="w-5 h-5" />
+              </a>
+            )}
+            {profile.whatsapp && (
+              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:shadow-lg transition-all duration-300">
+                <MessageCircle className="w-5 h-5" />
+              </a>
+            )}
+            {profile.github && (
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="View GitHub Profile" className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:shadow-lg transition-all duration-300">
+                <Github className="w-5 h-5" />
+              </a>
+            )}
+            {profile.linkedin && (
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="View LinkedIn Profile" className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:shadow-lg transition-all duration-300">
+                <Linkedin className="w-5 h-5" />
+              </a>
+            )}
           </motion.div>
         </div>
       </div>

@@ -1,7 +1,10 @@
+"use client";
+
 import { motion } from "motion/react";
 import { useState, useEffect } from "react";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { useTheme } from "./ThemeContext";
+import Image from "next/image";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -34,22 +37,43 @@ export function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg shadow-lg" : "bg-transparent"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg shadow-lg" : "bg-transparent"
+        }`}
     >
       <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between sm:justify-around h-20">
+          {/* Logo */}
           <a
             href="#hero"
             onClick={(e) => {
               e.preventDefault();
               scrollToSection("hero");
             }}
-            className="text-2xl font-bold dark:text-white"
-            style={{ fontFamily: "'Playfair Display', serif" }}
+            className="flex items-center"
+            aria-label="Home"
           >
-            MA
+            <Image
+              src={theme === "dark" ? "/logo_dark_theme.png" : "/logo_light_theme.png"}
+              alt="Logo"
+              width={50}
+              height={50}
+              priority
+              className={`object-contain`}
+            />
+            {/* Brand Name Text */}
+            <span
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontWeight: 600,
+                display: "inline-block",
+              }}
+              className="text-lg sm:text-xl tracking-tight"
+            >
+              <span className="text-gray-900 dark:text-white">ahmed</span>
+              <span className="bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent">
+                decodes
+              </span>
+            </span>
           </a>
 
           {/* Desktop Navigation */}
@@ -73,7 +97,7 @@ export function Navbar() {
               className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
               aria-label="Toggle theme"
             >
-              {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5 text-yellow-400" />}
+              {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5 text-yellow-400" />}
             </button>
           </div>
 
@@ -84,7 +108,7 @@ export function Navbar() {
               className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
               aria-label="Toggle theme"
             >
-              {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5 text-yellow-400" />}
+              {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5 text-yellow-400" />}
             </button>
             <button
               className="dark:text-white"

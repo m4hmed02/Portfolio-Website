@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "motion/react";
 import { Code2, Database, Server, Smartphone } from "lucide-react";
 

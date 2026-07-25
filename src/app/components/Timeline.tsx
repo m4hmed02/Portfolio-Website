@@ -1,32 +1,62 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Briefcase, GraduationCap, Award } from "lucide-react";
 
+type JourneyType = "education" | "experience" | "achievement";
+
+interface JourneyItem {
+  _id: string;
+  type: JourneyType;
+  title: string;
+  organization: string;
+  period: string;
+  description: string;
+  order: number;
+}
+
+const TYPE_ICONS = {
+  education: GraduationCap,
+  experience: Briefcase,
+  achievement: Award,
+};
+
+// Fallback static data in case API is unavailable
+const FALLBACK_DATA: JourneyItem[] = [
+  {
+    _id: "static-1",
+    type: "education",
+    title: "Bachelor's in Computer Science",
+    organization: "Air University",
+    period: "2023 - 2027",
+    description: "Graduated with honors, specialized in web technologies and software engineering.",
+    order: 0,
+  },
+];
+
 export function Timeline() {
-  const timeline = [
-    {
-      icon: Briefcase,
-      type: "work",
-      title: "Full Stack Developer",
-      organization: "Digital Innovations",
-      description: "Developed multiple e-commerce platforms and SaaS applications using MERN stack with focus on performance optimization."
-    },
-    {
-      icon: Award,
-      type: "achievement",
-      title: "Enterprise SaaS Platform Launch",
-      organization: "Major Project Achievement",
-      period: "2022",
-      description: "Successfully launched a multi-vendor rental platform."
-    },
-    {
-      icon: GraduationCap,
-      type: "education",
-      title: "Bachelor's in Computer Science",
-      organization: "Air University",
-      period: "2023 - 2027",
-      description: "Graduated with honors, specialized in web technologies and software engineering."
-    }
-  ];
+  const [timeline, setTimeline] = useState<JourneyItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchJourney = async () => {
+      try {
+        const res = await fetch("/api/journey");
+        if (res.ok) {
+          const data: JourneyItem[] = await res.json();
+          setTimeline(data.length > 0 ? data : FALLBACK_DATA);
+        } else {
+          setTimeline(FALLBACK_DATA);
+        }
+      } catch {
+        setTimeline(FALLBACK_DATA);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchJourney();
+  }, []);
 
   return (
     <section id="timeline" className="py-20 bg-gradient-to-br from-slate-50 via-white to-blue-50 dark:from-gray-800 dark:via-gray-900 dark:to-gray-800">
@@ -45,42 +75,62 @@ export function Timeline() {
             Experience, education, and key milestones
           </p>
 
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gray-300 dark:bg-gray-700"></div>
+          {loading ? (
+            <div className="flex justify-center py-16">
+              <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+            </div>
+          ) : (
+            <div className="relative">
+              {/* Timeline vertical line */}
+              <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gray-300 dark:bg-gray-700" />
 
-            {timeline.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="relative mb-12 ml-16"
-              >
-                {/* Icon */}
-                <div className="absolute -left-20 top-0 w-16 h-16 bg-gray-900 dark:bg-white rounded-2xl flex items-center justify-center shadow-lg">
-                  <item.icon className="w-8 h-8 text-white dark:text-gray-900" />
-                </div>
+              {timeline.map((item, index) => {
+                const Icon = TYPE_ICONS[item.type] ?? GraduationCap;
+                return (
+                  <motion.div
+                    key={item._id}
+                    initial={{ opacity: 0, x: -50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: index * 0.15 }}
+                    className="relative mb-12 ml-16"
+                  >
+                    {/* Icon bubble */}
+                    <div className="absolute -left-20 top-0 w-16 h-16 bg-gray-900 dark:bg-white rounded-2xl flex items-center justify-center shadow-lg">
+                      <Icon className="w-8 h-8 text-white dark:text-gray-900" />
+                    </div>
 
-                {/* Content */}
-                <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-                  <span className="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-xs font-semibold mb-3" style={{ fontFamily: "'Inter', sans-serif" }}>
-                    {item.period}
-                  </span>
-                  <h3 className="text-xl font-bold mb-1 dark:text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
-                    {item.title}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400 font-medium mb-3" style={{ fontFamily: "'Inter', sans-serif" }}>
-                    {item.organization}
-                  </p>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
-                    {item.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                    {/* Content card */}
+                    <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                      <div className="flex flex-wrap items-center gap-2 mb-3">
+                        <span className="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-xs font-semibold" style={{ fontFamily: "'Inter', sans-serif" }}>
+                          {item.period}
+                        </span>
+                        <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                          item.type === "education"
+                            ? "bg-blue-50 text-blue-600"
+                            : item.type === "experience"
+                            ? "bg-purple-50 text-purple-600"
+                            : "bg-amber-50 text-amber-600"
+                        }`}>
+                          {item.type}
+                        </span>
+                      </div>
+                      <h3 className="text-xl font-bold mb-1 dark:text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+                        {item.title}
+                      </h3>
+                      <p className="text-gray-600 dark:text-gray-400 font-medium mb-3" style={{ fontFamily: "'Inter', sans-serif" }}>
+                        {item.organization}
+                      </p>
+                      <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
+                        {item.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
         </motion.div>
       </div>
     </section>

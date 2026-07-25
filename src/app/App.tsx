@@ -4,15 +4,13 @@ import { LoadingAnimation } from "./components/LoadingAnimation";
 import { Navbar } from "./components/Navbar";
 import { HeroTyping } from "./components/HeroTyping";
 import { About } from "./components/About";
-import { Skills } from "./components/Skills";
+import { SkillsSection } from "./components/Skills";
 import { Statistics } from "./components/Statistics";
 import { Services } from "./components/Services";
 import { ProjectsWithFilter } from "./components/ProjectsWithFilter";
 import { CodeShowcase } from "./components/CodeShowcase";
 import { Timeline } from "./components/Timeline";
 import { Testimonials } from "./components/Testimonials";
-import { Blog } from "./components/Blog";
-import { Newsletter } from "./components/Newsletter";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { ChatWidget } from "./components/ChatWidget";
@@ -26,15 +24,13 @@ export default function App() {
         <Navbar />
         <HeroTyping />
         <About />
-        <Skills />
+        <SkillsSection />
         <Statistics />
         <Services />
         <ProjectsWithFilter />
         <CodeShowcase />
         <Timeline />
         <Testimonials />
-        <Blog />
-        <Newsletter />
         <Contact />
         <Footer />
         <ChatWidget />
