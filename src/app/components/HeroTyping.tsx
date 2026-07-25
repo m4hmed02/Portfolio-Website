@@ -19,7 +19,7 @@ export function HeroTyping() {
       .then((data) => {
         if (data.email) setProfile(data);
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const whatsappLink = profile.whatsapp?.startsWith("http")
@@ -47,7 +47,7 @@ export function HeroTyping() {
           >
             <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-200 dark:to-white bg-clip-text text-transparent" style={{ fontFamily: "'Playfair Display', serif" }}>
               Muhammad Ahmed<br />
-              <span className="text-3xl md:text-5xl bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">Top MERN Developer</span>
+              <span className="text-3xl md:text-5xl bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">Android & MERN Developer</span>
             </h1>
           </motion.div>
 
