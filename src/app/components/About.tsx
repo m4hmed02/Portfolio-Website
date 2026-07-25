@@ -1,14 +1,14 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Code2, Database, Server, Smartphone } from "lucide-react";
+import { Code2, Code2Icon, Database, Server, Smartphone } from "lucide-react";
 
 export function About() {
   const skills = [
     {
-      icon: Code2,
-      title: "Frontend Development",
-      description: "React.js, Next.js, TypeScript, Tailwind CSS",
+      icon: Smartphone,
+      title: "Android Development",
+      description: "Kotlin, Java",
     },
     {
       icon: Server,
@@ -21,7 +21,7 @@ export function About() {
       description: "MongoDB, PostgreSQL, MySQL",
     },
     {
-      icon: Smartphone,
+      icon: Code2Icon,
       title: "Responsive Design",
       description: "Mobile-first approach, Cross-browser compatibility",
     },
