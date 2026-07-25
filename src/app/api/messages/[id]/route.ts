@@ -4,17 +4,21 @@ import Message from "@/models/Message";
 import { checkAdminAuth } from "@/lib/auth";
 
 // PATCH /api/messages/[id] — Protected: mark message as read/unread
-export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const isAuthenticated = await checkAdminAuth();
     if (!isAuthenticated) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    const { id } = await params;
     const body = await req.json();
     await connectDB();
     const updated = await Message.findByIdAndUpdate(
-      params.id,
+      id,
       { read: body.read },
       { new: true }
     );
@@ -30,15 +34,19 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 }
 
 // DELETE /api/messages/[id] — Protected: delete a message
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const isAuthenticated = await checkAdminAuth();
     if (!isAuthenticated) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    const { id } = await params;
     await connectDB();
-    const deleted = await Message.findByIdAndDelete(params.id);
+    const deleted = await Message.findByIdAndDelete(id);
     if (!deleted) {
       return NextResponse.json({ error: "Message not found" }, { status: 404 });
     }
