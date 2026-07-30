@@ -14,8 +14,23 @@ export async function PUT(
 
     const { id } = await params;
     const body = await req.json();
+    const { title, issuer, date, link, featured, order } = body;
+
+    // Explicitly build the update object with correct types
+    const update: Record<string, unknown> = {};
+    if (title !== undefined) update.title = String(title).trim();
+    if (issuer !== undefined) update.issuer = String(issuer).trim();
+    if (date !== undefined) update.date = String(date).trim();
+    if (link !== undefined) update.link = String(link).trim();
+    if (featured !== undefined) update.featured = Boolean(featured);
+    if (order !== undefined) update.order = Number(order);
+
     await connectDB();
-    const updated = await Certification.findByIdAndUpdate(id, body, { new: true });
+    const updated = await Certification.findByIdAndUpdate(
+      id,
+      { $set: update },
+      { new: true, runValidators: true }
+    );
     if (!updated) return NextResponse.json({ error: "Not found" }, { status: 404 });
     return NextResponse.json(updated);
   } catch (error: any) {

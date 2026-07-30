@@ -47,6 +47,7 @@ export interface CertificationItem {
   date?: string;
   link: string;
   featured: boolean;
+  order: number;
 }
 
 export interface AlertState {

@@ -7,7 +7,8 @@ import { checkAdminAuth } from "@/lib/auth";
 export async function GET() {
   try {
     await connectDB();
-    const certifications = await Certification.find({}).sort({ createdAt: -1 });
+    // Sort by order ascending (lower number = first), then createdAt as tiebreaker
+    const certifications = await Certification.find({}).sort({ order: 1, createdAt: -1 });
     return NextResponse.json(certifications);
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
@@ -23,7 +24,7 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { title, issuer, date, link, featured } = body;
+    const { title, issuer, date, link, featured, order } = body;
 
     if (!title || !issuer || !link) {
       return NextResponse.json({ error: "Required fields missing." }, { status: 400 });
@@ -36,6 +37,7 @@ export async function POST(req: NextRequest) {
       date: date || "",
       link,
       featured: Boolean(featured),
+      order: order !== undefined ? Number(order) : 0,
     });
 
     return NextResponse.json(certification, { status: 201 });

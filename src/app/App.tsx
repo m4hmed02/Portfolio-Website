@@ -10,6 +10,7 @@ import { Services } from "./components/Services";
 import { ProjectsWithFilter } from "./components/ProjectsWithFilter";
 import { CodeShowcase } from "./components/CodeShowcase";
 import { Timeline } from "./components/Timeline";
+import { Certifications } from "./components/Certifications";
 import { Testimonials } from "./components/Testimonials";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
@@ -29,6 +30,7 @@ export default function App() {
         <ProjectsWithFilter />
         <CodeShowcase />
         <Timeline />
+        <Certifications />
         <Contact />
         <Testimonials />
         <Footer />

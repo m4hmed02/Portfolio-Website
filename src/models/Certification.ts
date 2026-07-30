@@ -6,6 +6,7 @@ export interface ICertification extends Document {
   date?: string;
   link: string;
   featured: boolean;
+  order: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -17,6 +18,7 @@ const CertificationSchema: Schema = new Schema(
     date: { type: String, trim: true, default: "" },
     link: { type: String, required: true, trim: true },
     featured: { type: Boolean, default: false },
+    order: { type: Number, default: 0 },
   },
   { timestamps: true }
 );
