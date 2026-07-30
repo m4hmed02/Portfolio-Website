@@ -13,12 +13,13 @@ import TestimonialsTab from "./components/TestimonialsTab";
 import MessagesTab from "./components/MessagesTab";
 import ProfileTab from "./components/ProfileTab";
 import JourneyTab, { JourneyItemData } from "./components/JourneyTab";
-import { ProjectItem, SkillItem, MessageItem, TestimonialItem, AlertState } from "./components/types";
+import CertificationsTab from "./components/CertificationsTab";
+import { ProjectItem, SkillItem, MessageItem, TestimonialItem, AlertState, CertificationItem } from "./components/types";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<
-    "projects" | "skills" | "testimonials" | "messages" | "journey" | "profile"
+    "projects" | "skills" | "testimonials" | "certifications" | "messages" | "journey" | "profile"
   >("projects");
   const [loading, setLoading] = useState(true);
   const [authChecking, setAuthChecking] = useState(true);
@@ -27,6 +28,7 @@ export default function AdminDashboardPage() {
   const [skills, setSkills] = useState<SkillItem[]>([]);
   const [messages, setMessages] = useState<MessageItem[]>([]);
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
+  const [certifications, setCertifications] = useState<CertificationItem[]>([]);
   const [journeyItems, setJourneyItems] = useState<JourneyItemData[]>([]);
 
   const [alert, setAlert] = useState<AlertState | null>(null);
@@ -49,18 +51,20 @@ export default function AdminDashboardPage() {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const [projRes, skillRes, msgRes, testRes, journeyRes] = await Promise.all([
+      const [projRes, skillRes, msgRes, testRes, journeyRes, certRes] = await Promise.all([
         fetch("/api/projects"),
         fetch("/api/skills"),
         fetch("/api/messages"),
         fetch("/api/testimonials"),
         fetch("/api/journey"),
+        fetch("/api/certifications"),
       ]);
       if (projRes.ok) setProjects(await projRes.json());
       if (skillRes.ok) setSkills(await skillRes.json());
       if (msgRes.ok) setMessages(await msgRes.json());
       if (testRes.ok) setTestimonials(await testRes.json());
       if (journeyRes.ok) setJourneyItems(await journeyRes.json());
+      if (certRes.ok) setCertifications(await certRes.json());
     } catch (err) {
       console.error(err);
     } finally {
@@ -136,6 +140,7 @@ export default function AdminDashboardPage() {
               { key: "skills",       icon: <Cpu className="w-4 h-4" />,               label: `Skills (${skills.length})` },
               { key: "journey",      icon: <GitBranch className="w-4 h-4" />,         label: `Journey (${journeyItems.length})` },
               { key: "testimonials", icon: <MessageSquareQuote className="w-4 h-4" />,label: `Testimonials (${testimonials.length})` },
+              { key: "certifications", icon: <CheckCircle2 className="w-4 h-4" />,    label: `Certifications (${certifications.length})` },
               { key: "messages",     icon: <Inbox className="w-4 h-4" />,             label: "Messages" },
               { key: "profile",      icon: <UserCog className="w-4 h-4" />,           label: "Profile Settings" },
             ] as const
@@ -166,6 +171,9 @@ export default function AdminDashboardPage() {
         )}
         {activeTab === "testimonials" && (
           <TestimonialsTab testimonials={testimonials} loading={loading} fetchData={fetchData} setAlert={setAlert} />
+        )}
+        {activeTab === "certifications" && (
+          <CertificationsTab certifications={certifications} loading={loading} fetchData={fetchData} setAlert={setAlert} />
         )}
         {activeTab === "messages" && (
           <MessagesTab messages={messages} setMessages={setMessages} loading={loading} setAlert={setAlert} />

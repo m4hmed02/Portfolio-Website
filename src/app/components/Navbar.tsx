@@ -30,6 +30,7 @@ export function Navbar() {
     { label: "Skills", href: "skills" },
     { label: "Projects", href: "projects" },
     { label: "Contact", href: "contact" },
+    { label: "Testimonials", href: "testimonials" },
   ];
 
   return (

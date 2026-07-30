@@ -29,8 +29,8 @@ export default function App() {
         <ProjectsWithFilter />
         <CodeShowcase />
         <Timeline />
-        <Testimonials />
         <Contact />
+        <Testimonials />
         <Footer />
       </div>
     </ThemeProvider>

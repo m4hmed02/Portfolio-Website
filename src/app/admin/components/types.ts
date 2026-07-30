@@ -40,6 +40,15 @@ export interface TestimonialItem {
   featured: boolean;
 }
 
+export interface CertificationItem {
+  _id: string;
+  title: string;
+  issuer: string;
+  date?: string;
+  link: string;
+  featured: boolean;
+}
+
 export interface AlertState {
   type: "success" | "error";
   text: string;

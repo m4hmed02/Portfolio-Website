@@ -9,6 +9,7 @@ const DEFAULT_PROFILE = {
   github: "https://github.com/m4hmed02",
   linkedin: "https://www.linkedin.com/in/dev-mahmed/",
   location: "Pakistan",
+  resumeUrl: "",
 };
 
 // GET /api/profile - Public: fetch profile and social links
@@ -34,7 +35,7 @@ export async function PUT(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { email, whatsapp, github, linkedin, location } = body;
+    const { email, whatsapp, github, linkedin, location, resumeUrl } = body;
 
     await connectDB();
     let profile = await Profile.findOne({});
@@ -46,6 +47,7 @@ export async function PUT(req: NextRequest) {
         github: github || DEFAULT_PROFILE.github,
         linkedin: linkedin || DEFAULT_PROFILE.linkedin,
         location: location || DEFAULT_PROFILE.location,
+        resumeUrl: resumeUrl || DEFAULT_PROFILE.resumeUrl,
       });
     } else {
       if (email !== undefined) profile.email = email;
@@ -53,6 +55,7 @@ export async function PUT(req: NextRequest) {
       if (github !== undefined) profile.github = github;
       if (linkedin !== undefined) profile.linkedin = linkedin;
       if (location !== undefined) profile.location = location;
+      if (resumeUrl !== undefined) profile.resumeUrl = resumeUrl;
       await profile.save();
     }
 

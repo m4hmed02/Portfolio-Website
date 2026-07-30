@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowDown, Github, Linkedin, Mail, MessageCircle, Download } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { TypeAnimation } from 'react-type-animation';
 import { useEffect, useState } from "react";
 
@@ -11,6 +11,7 @@ export function HeroTyping() {
     whatsapp: "923115168949",
     github: "https://github.com/m4hmed02",
     linkedin: "https://www.linkedin.com/in/dev-mahmed/",
+    resumeUrl: "",
   });
 
   useEffect(() => {
@@ -115,15 +116,6 @@ export function HeroTyping() {
               style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600 }}
             >
               View Projects
-            </a>
-            <a
-              href="/resume.pdf"
-              download
-              className="px-8 py-4 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 flex items-center gap-2"
-              style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600 }}
-            >
-              <Download className="w-5 h-5" />
-              Download CV
             </a>
           </motion.div>
 

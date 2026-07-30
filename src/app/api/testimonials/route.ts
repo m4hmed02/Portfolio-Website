@@ -14,31 +14,35 @@ export async function GET() {
   }
 }
 
-// POST /api/testimonials — Protected
+// POST /api/testimonials — Public
 export async function POST(req: NextRequest) {
   try {
-    const isAuthenticated = await checkAdminAuth();
-    if (!isAuthenticated) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
     const body = await req.json();
     const { clientName, clientRole, clientAvatarUrl, projectName, platform, rating, review, featured } = body;
 
-    if (!clientName || !clientRole || !projectName || !platform || !review) {
-      return NextResponse.json({ error: "Required fields missing." }, { status: 400 });
+    if (!clientName || !review) {
+      return NextResponse.json({ error: "Name and review are required." }, { status: 400 });
     }
+
+    // Check if the request is from an admin
+    const isAuthenticated = await checkAdminAuth();
+    
+    // If not authenticated, we treat it as a public review
+    const finalRole = isAuthenticated && clientRole ? clientRole : "Guest User";
+    const finalProject = isAuthenticated && projectName ? projectName : "Public Review";
+    const finalPlatform = isAuthenticated && platform ? platform : "Website";
+    const finalFeatured = isAuthenticated && featured !== undefined ? Boolean(featured) : false;
 
     await connectDB();
     const testimonial = await Testimonial.create({
       clientName,
-      clientRole,
+      clientRole: finalRole,
       clientAvatarUrl: clientAvatarUrl || "",
-      projectName,
-      platform,
+      projectName: finalProject,
+      platform: finalPlatform,
       rating: Number(rating) || 5,
       review,
-      featured: Boolean(featured),
+      featured: finalFeatured,
     });
 
     return NextResponse.json(testimonial, { status: 201 });

@@ -6,6 +6,7 @@ export interface IProfile extends Document {
   github: string;
   linkedin: string;
   location: string;
+  resumeUrl: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -17,9 +18,14 @@ const ProfileSchema: Schema = new Schema(
     github: { type: String, default: "https://github.com/m4hmed02" },
     linkedin: { type: String, default: "https://www.linkedin.com/in/dev-mahmed/" },
     location: { type: String, default: "Pakistan" },
+    resumeUrl: { type: String, default: "" },
   },
   { timestamps: true }
 );
+
+if (process.env.NODE_ENV !== "production") {
+  delete mongoose.models.Profile;
+}
 
 const Profile: Model<IProfile> =
   mongoose.models.Profile || mongoose.model<IProfile>("Profile", ProfileSchema);

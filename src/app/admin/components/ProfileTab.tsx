@@ -25,6 +25,7 @@ export default function ProfileTab({ setAlert }: ProfileTabProps) {
     github: "",
     linkedin: "",
     location: "",
+    resumeUrl: "",
   });
   const [profileLoading, setProfileLoading] = useState(false);
   const [initialFetching, setInitialFetching] = useState(true);
@@ -52,6 +53,7 @@ export default function ProfileTab({ setAlert }: ProfileTabProps) {
           github: data.github || "",
           linkedin: data.linkedin || "",
           location: data.location || "",
+          resumeUrl: data.resumeUrl || "",
         });
       }
     } catch (err) {
@@ -283,6 +285,21 @@ export default function ProfileTab({ setAlert }: ProfileTabProps) {
                 value={profileForm.location}
                 onChange={(e) => setProfileForm({ ...profileForm, location: e.target.value })}
                 placeholder="e.g. Pakistan"
+                className={inputCls}
+              />
+            </div>
+
+            <div>
+              <label className={labelCls}>
+                <span className="flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5 text-indigo-600" /> CV / Resume Link (Google Drive)
+                </span>
+              </label>
+              <input
+                type="url"
+                value={profileForm.resumeUrl}
+                onChange={(e) => setProfileForm({ ...profileForm, resumeUrl: e.target.value })}
+                placeholder="https://drive.google.com/..."
                 className={inputCls}
               />
             </div>
