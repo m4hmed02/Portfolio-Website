@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Project from "@/models/Project";
 import { checkAdminAuth } from "@/lib/auth";
+import { createProjectSlug } from "@/lib/project-slug";
 
 // PUT /api/projects/[id] - Protected: Update project
 export async function PUT(
@@ -22,6 +23,29 @@ export async function PUT(
     }
 
     await connectDB();
+    const requestedSlug =
+      typeof body.slug === "string" && body.slug.trim()
+        ? body.slug
+        : typeof body.title === "string"
+          ? body.title
+          : "";
+    if (requestedSlug) {
+      body.slug = createProjectSlug(requestedSlug);
+      const otherProjects = await Project.find({ _id: { $ne: id } })
+        .select("title slug")
+        .lean();
+      const slugExists = otherProjects.some(
+        (project) =>
+          createProjectSlug(project.slug || project.title) === body.slug
+      );
+      if (slugExists) {
+        return NextResponse.json(
+          { error: "A project with this slug already exists" },
+          { status: 409 }
+        );
+      }
+    }
+
     const updatedProject = await Project.findByIdAndUpdate(id, body, {
       new: true,
       runValidators: true,

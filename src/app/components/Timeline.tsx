@@ -68,10 +68,10 @@ export function Timeline() {
           transition={{ duration: 0.6 }}
           className="max-w-4xl mx-auto"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white" style={{ fontFamily: "var(--font-playfair), serif" }}>
             My Journey
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 text-center mb-16" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <p className="text-lg text-gray-600 dark:text-gray-400 text-center mb-16" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
             Experience, education, and key milestones
           </p>
 
@@ -103,7 +103,7 @@ export function Timeline() {
                     {/* Content card */}
                     <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
                       <div className="flex flex-wrap items-center gap-2 mb-3">
-                        <span className="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-xs font-semibold" style={{ fontFamily: "'Inter', sans-serif" }}>
+                        <span className="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-xs font-semibold" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                           {item.period}
                         </span>
                         <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
@@ -116,13 +116,13 @@ export function Timeline() {
                           {item.type}
                         </span>
                       </div>
-                      <h3 className="text-xl font-bold mb-1 dark:text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+                      <h3 className="text-xl font-bold mb-1 dark:text-white" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                         {item.title}
                       </h3>
-                      <p className="text-gray-600 dark:text-gray-400 font-medium mb-3" style={{ fontFamily: "'Inter', sans-serif" }}>
+                      <p className="text-gray-600 dark:text-gray-400 font-medium mb-3" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                         {item.organization}
                       </p>
-                      <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
+                      <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                         {item.description}
                       </p>
                     </div>

@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { Plus, Edit2, Trash2, ImageIcon, Sparkles } from "lucide-react";
 import { formatGoogleDriveUrl } from "@/lib/gdrive";
+import { createProjectSlug } from "@/lib/project-slug";
 import { ProjectItem, AlertState } from "./types";
 
 interface ProjectsTabProps {
@@ -21,6 +23,7 @@ export default function ProjectsTab({
   const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
   const [projectForm, setProjectForm] = useState({
     title: "",
+    slug: "",
     description: "",
     thumbnailUrl: "",
     tags: "",
@@ -28,6 +31,9 @@ export default function ProjectsTab({
     demoUrl: "",
     githubUrl: "",
     featured: false,
+    problem: "",
+    approach: "",
+    result: "",
   });
 
   const cardBg = "bg-white border-gray-200 shadow-sm";
@@ -53,6 +59,7 @@ export default function ProjectsTab({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...projectForm,
+          slug: projectForm.slug || createProjectSlug(projectForm.title),
           tags: projectForm.tags.split(",").map((t) => t.trim()).filter(Boolean),
         }),
       });
@@ -61,6 +68,7 @@ export default function ProjectsTab({
       setAlert({ type: "success", text: editingProjectId ? "Project updated!" : "Project created!" });
       setProjectForm({
         title: "",
+        slug: "",
         description: "",
         thumbnailUrl: "",
         tags: "",
@@ -68,6 +76,9 @@ export default function ProjectsTab({
         demoUrl: "",
         githubUrl: "",
         featured: false,
+        problem: "",
+        approach: "",
+        result: "",
       });
       setEditingProjectId(null);
       fetchData();
@@ -80,6 +91,7 @@ export default function ProjectsTab({
     setEditingProjectId(p._id);
     setProjectForm({
       title: p.title,
+      slug: p.slug || createProjectSlug(p.title),
       description: p.description,
       thumbnailUrl: p.thumbnailUrl,
       tags: p.tags?.join(", ") || "",
@@ -87,6 +99,9 @@ export default function ProjectsTab({
       demoUrl: p.demoUrl || "",
       githubUrl: p.githubUrl || "",
       featured: p.featured || false,
+      problem: p.problem || "",
+      approach: p.approach || "",
+      result: p.result || "",
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -122,6 +137,15 @@ export default function ProjectsTab({
             />
           </div>
           <div>
+            <label className={labelCls}>Project slug</label>
+            <input
+              value={projectForm.slug}
+              onChange={(e) => setProjectForm({ ...projectForm, slug: e.target.value })}
+              placeholder="Generated from title if left blank"
+              className={inputCls}
+            />
+          </div>
+          <div>
             <label className={labelCls}>Thumbnail URL *</label>
             <input
               required
@@ -138,9 +162,13 @@ export default function ProjectsTab({
                 <ImageIcon className="w-3.5 h-3.5 text-indigo-600" /> Preview
               </span>
               <div className="aspect-video rounded-lg overflow-hidden bg-gray-100">
-                <img
+                <Image
                   src={thumbPreview}
                   alt="preview"
+                  width={560}
+                  height={315}
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  unoptimized
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     (e.target as HTMLElement).style.display = "none";
@@ -159,6 +187,39 @@ export default function ProjectsTab({
               placeholder="Project summary..."
               className={inputCls}
             />
+          </div>
+          <div className="space-y-4 rounded-xl border border-dashed border-gray-300 p-4">
+            <p className={`text-xs font-semibold uppercase ${textMuted}`}>Case study details</p>
+            <div>
+              <label className={labelCls}>Problem</label>
+              <textarea
+                rows={2}
+                value={projectForm.problem}
+                onChange={(e) => setProjectForm({ ...projectForm, problem: e.target.value })}
+                placeholder="Add the verified problem this project addressed."
+                className={inputCls}
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Approach</label>
+              <textarea
+                rows={2}
+                value={projectForm.approach}
+                onChange={(e) => setProjectForm({ ...projectForm, approach: e.target.value })}
+                placeholder="Describe the actual approach you took."
+                className={inputCls}
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Result</label>
+              <textarea
+                rows={2}
+                value={projectForm.result}
+                onChange={(e) => setProjectForm({ ...projectForm, result: e.target.value })}
+                placeholder="Add a result you can substantiate."
+                className={inputCls}
+              />
+            </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
@@ -230,6 +291,7 @@ export default function ProjectsTab({
                   setEditingProjectId(null);
                   setProjectForm({
                     title: "",
+                    slug: "",
                     description: "",
                     thumbnailUrl: "",
                     tags: "",
@@ -237,6 +299,9 @@ export default function ProjectsTab({
                     demoUrl: "",
                     githubUrl: "",
                     featured: false,
+                    problem: "",
+                    approach: "",
+                    result: "",
                   });
                 }}
                 className="px-4 py-2.5 rounded-xl transition-all cursor-pointer bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -259,9 +324,12 @@ export default function ProjectsTab({
             {projects.map((p) => (
               <div key={p._id} className={`border rounded-2xl overflow-hidden flex flex-col group transition-all ${cardBg} ${hoverRow}`}>
                 <div className="relative aspect-video bg-gray-100 overflow-hidden">
-                  <img
+                  <Image
                     src={formatGoogleDriveUrl(p.thumbnailUrl)}
                     alt={p.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    unoptimized
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   {p.featured && (

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 import {
   ExternalLink,
   Github,
@@ -12,19 +13,9 @@ import {
 } from "lucide-react";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { formatGoogleDriveUrl } from "@/lib/gdrive";
+import type { ProjectData } from "@/lib/portfolio-data";
 
-interface Project {
-  _id: string;
-  title: string;
-  description: string;
-  thumbnailUrl: string;
-  tags: string[];
-  category: string;
-  demoUrl?: string;
-  githubUrl?: string;
-  featured: boolean;
-  order: number;
-}
+type Project = ProjectData;
 
 /* ─── Image with skeleton loader ─────────────────────────── */
 function ProjectImage({ src, alt }: { src: string; alt: string }) {
@@ -34,24 +25,27 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="w-full h-full relative">
       {status === "loading" && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-gray-800 dark:to-gray-900">
-          <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
-            <Loader2 className="w-5 h-5 text-indigo-500 dark:text-indigo-400 animate-spin" />
+        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-50 to-slate-50 dark:from-gray-800 dark:to-gray-900">
+        <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
+          <Loader2 className="w-5 h-5 text-blue-600 dark:text-blue-400 animate-spin" />
           </div>
         </div>
       )}
       {status === "error" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-gray-800 dark:to-gray-900">
-          <div className="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
-            <Layers className="w-6 h-6 text-indigo-400 dark:text-indigo-500" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-blue-50 to-slate-50 dark:from-gray-800 dark:to-gray-900">
+          <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
+            <Layers className="w-6 h-6 text-blue-600 dark:text-blue-400" />
           </div>
           <span className="text-xs text-gray-400 dark:text-gray-500">No preview</span>
         </div>
       )}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={formatted}
         alt={alt}
+        fill
+        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+        loading="lazy"
+        unoptimized
         className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${
           status === "loaded" ? "opacity-100" : "opacity-0"
         }`}
@@ -62,31 +56,12 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-/* ─── Skeleton card ───────────────────────────────────────── */
-function SkeletonCard() {
-  return (
-    <div className="flex flex-col bg-white dark:bg-gray-800/60 rounded-3xl border border-gray-100 dark:border-gray-700/50 overflow-hidden">
-      <div className="h-52 bg-gradient-to-br from-indigo-50/60 to-purple-50/60 dark:from-gray-800 dark:to-gray-900 animate-pulse" />
-      <div className="p-6 space-y-3">
-        <div className="h-4 bg-gray-100 dark:bg-gray-700 rounded-lg animate-pulse w-1/3" />
-        <div className="h-5 bg-gray-100 dark:bg-gray-700 rounded-lg animate-pulse" />
-        <div className="h-4 bg-gray-100 dark:bg-gray-700 rounded-lg animate-pulse w-4/5" />
-        <div className="flex gap-2 pt-1">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="h-6 w-16 bg-gray-100 dark:bg-gray-700 rounded-full animate-pulse" />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ─── Project Card ────────────────────────────────────────── */
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-gray-800/60 backdrop-blur-sm rounded-3xl border border-gray-100 dark:border-gray-700/50 overflow-hidden group transition-all duration-300 hover:border-indigo-200 dark:hover:border-indigo-700/50 hover:shadow-xl hover:shadow-indigo-50 dark:hover:shadow-none">
+    <div className="flex flex-col h-full bg-white dark:bg-gray-800/60 backdrop-blur-sm rounded-3xl border border-gray-100 dark:border-gray-700/50 overflow-hidden group transition-all duration-300 hover:border-blue-200 dark:hover:border-blue-700/50 hover:shadow-xl hover:shadow-blue-50 dark:hover:shadow-none">
       {/* Thumbnail */}
-      <div className="relative h-52 overflow-hidden bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-gray-800 dark:to-gray-900 flex-shrink-0">
+      <div className="relative h-52 overflow-hidden bg-gradient-to-br from-blue-50 to-slate-50 dark:from-gray-800 dark:to-gray-900 flex-shrink-0">
         <ProjectImage src={project.thumbnailUrl} alt={project.title} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
 
@@ -99,7 +74,7 @@ function ProjectCard({ project }: { project: Project }) {
         )}
 
         {/* Category pill */}
-        <span className="absolute bottom-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold bg-indigo-600/90 text-white backdrop-blur-sm">
+        <span className="absolute bottom-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold bg-blue-600/90 text-white backdrop-blur-sm">
           {project.category}
         </span>
       </div>
@@ -108,14 +83,16 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="flex flex-col flex-1 p-6">
         <h3
           className="text-lg font-bold text-gray-900 dark:text-white mb-2 leading-snug line-clamp-2"
-          style={{ fontFamily: "'Playfair Display', serif" }}
+          style={{ fontFamily: "var(--font-playfair), serif" }}
         >
-          {project.title}
+          <a href={`/projects/${project.slug}`} className="hover:text-blue-600 dark:hover:text-blue-400">
+            {project.title}
+          </a>
         </h3>
 
         <p
           className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed line-clamp-3 mb-4"
-          style={{ fontFamily: "'Inter', sans-serif" }}
+          style={{ fontFamily: "var(--font-inter), sans-serif" }}
         >
           {project.description}
         </p>
@@ -144,7 +121,7 @@ function ProjectCard({ project }: { project: Project }) {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-indigo-200 dark:hover:shadow-indigo-900/30"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-blue-200 dark:hover:shadow-blue-900/30"
             >
               <ExternalLink className="w-4 h-4" />
               Live Demo
@@ -176,10 +153,13 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 /* ─── Main Section ────────────────────────────────────────── */
-export function ProjectsWithFilter() {
+export function ProjectsWithFilter({
+  initialProjects = [],
+}: {
+  initialProjects?: ProjectData[];
+}) {
   const [activeFilter, setActiveFilter] = useState("all");
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [projects] = useState<Project[]>(initialProjects);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [dragStart, setDragStart] = useState(0);
   const hasDragged = useRef(false);
@@ -195,17 +175,6 @@ export function ProjectsWithFilter() {
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
-  }, []);
-
-  useEffect(() => {
-    fetch("/api/projects")
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch");
-        return res.json();
-      })
-      .then((data: Project[]) => setProjects(data))
-      .catch(() => {})
-      .finally(() => setLoading(false));
   }, []);
 
   const filters = [
@@ -279,8 +248,8 @@ export function ProjectsWithFilter() {
       className="py-24 bg-gradient-to-br from-slate-50 via-white to-blue-50 dark:from-gray-800 dark:via-gray-900 dark:to-gray-800 relative overflow-hidden"
     >
       {/* Background glows */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-indigo-500/5 dark:bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-purple-500/5 dark:bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
@@ -294,13 +263,13 @@ export function ProjectsWithFilter() {
           <div className="text-center mb-10">
             <h2
               className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight"
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              style={{ fontFamily: "var(--font-playfair), serif" }}
             >
               Featured Projects
             </h2>
             <p
               className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
-              style={{ fontFamily: "'Inter', sans-serif" }}
+              style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               Showcasing my expertise in building scalable web applications
             </p>
@@ -312,12 +281,13 @@ export function ProjectsWithFilter() {
               <button
                 key={filter.id}
                 onClick={() => handleFilter(filter.id)}
+                aria-pressed={activeFilter === filter.id}
                 className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${
                   activeFilter === filter.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-indigo-900/30 scale-105"
-                    : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-400"
-                }`}
-                style={{ fontFamily: "'Inter', sans-serif" }}
+                      ? "bg-blue-600 text-white shadow-lg shadow-blue-200 dark:shadow-blue-900/30 scale-105"
+                      : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-700 hover:text-blue-600 dark:hover:text-blue-400"
+                  } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-300`}
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
                 {filter.label}
               </button>
@@ -325,30 +295,24 @@ export function ProjectsWithFilter() {
           </div>
 
           {/* Loading */}
-          {loading && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-              {[0, 1, 2].map((i) => <SkeletonCard key={i} />)}
-            </div>
-          )}
-
           {/* Empty states */}
-          {!loading && projects.length === 0 && (
+          {projects.length === 0 && (
             <div className="text-center py-20 flex flex-col items-center gap-3">
-              <div className="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/40 flex items-center justify-center">
-                <Layers className="w-8 h-8 text-indigo-400 dark:text-indigo-500" />
+              <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/40 flex items-center justify-center">
+                <Layers className="w-8 h-8 text-blue-600 dark:text-blue-400" />
               </div>
               <p className="font-medium text-gray-500 dark:text-gray-400">No projects yet. Check back soon!</p>
             </div>
           )}
 
-          {!loading && projects.length > 0 && filteredProjects.length === 0 && (
+          {projects.length > 0 && filteredProjects.length === 0 && (
             <div className="text-center py-20">
               <p className="text-gray-500 dark:text-gray-400">No projects found in this category.</p>
             </div>
           )}
 
           {/* Carousel */}
-          {!loading && filteredProjects.length > 0 && (
+          {filteredProjects.length > 0 && (
             <>
               {/* Track */}
               <div className="overflow-hidden rounded-2xl">
@@ -393,7 +357,7 @@ export function ProjectsWithFilter() {
                         aria-label={`Go to slide ${i + 1}`}
                         className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                           i === currentIndex
-                            ? "bg-indigo-600 dark:bg-indigo-400 w-8"
+                            ? "bg-blue-600 dark:bg-blue-400 w-8"
                             : "w-2.5 bg-gray-300 dark:bg-gray-700 hover:bg-gray-400 dark:hover:bg-gray-600"
                         }`}
                       />
@@ -409,7 +373,7 @@ export function ProjectsWithFilter() {
                     className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 shadow-sm ${
                       currentIndex === 0
                         ? "border-gray-200 dark:border-gray-800 text-gray-300 dark:text-gray-700 cursor-not-allowed bg-white dark:bg-gray-800"
-                        : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 dark:hover:bg-indigo-600 dark:hover:text-white hover:scale-105 cursor-pointer"
+                        : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-blue-600 hover:text-white hover:border-blue-600 dark:hover:bg-blue-600 dark:hover:text-white hover:scale-105 cursor-pointer"
                     }`}
                   >
                     <ChevronLeft className="w-5 h-5" />
@@ -421,7 +385,7 @@ export function ProjectsWithFilter() {
                     className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 shadow-sm ${
                       currentIndex >= maxIndex
                         ? "border-gray-200 dark:border-gray-800 text-gray-300 dark:text-gray-700 cursor-not-allowed bg-white dark:bg-gray-800"
-                        : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 dark:hover:bg-indigo-600 dark:hover:text-white hover:scale-105 cursor-pointer"
+                        : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-blue-600 hover:text-white hover:border-blue-600 dark:hover:bg-blue-600 dark:hover:text-white hover:scale-105 cursor-pointer"
                     }`}
                   >
                     <ChevronRight className="w-5 h-5" />

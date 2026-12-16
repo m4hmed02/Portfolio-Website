@@ -1,9 +1,11 @@
 "use client";
 
 import { motion, AnimatePresence } from "motion/react";
+import Image from "next/image";
 import { Star, Quote, ChevronLeft, ChevronRight, MessageSquareQuote, Send, Loader2 } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
+import type { TestimonialData } from "@/lib/portfolio-data";
 
 interface Testimonial {
   _id?: string;
@@ -56,10 +58,15 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-export function Testimonials() {
-  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+export function Testimonials({
+  initialTestimonials = [],
+}: {
+  initialTestimonials?: TestimonialData[];
+}) {
+  const [testimonials, setTestimonials] = useState<Testimonial[]>(
+    initialTestimonials.length > 0 ? initialTestimonials : DEFAULT_TESTIMONIALS
+  );
   const [activeIndex, setActiveIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
   const [isAutoplay, setIsAutoplay] = useState(true);
 
   // Form State
@@ -69,10 +76,6 @@ export function Testimonials() {
   const [comment, setComment] = useState("");
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
-
-  useEffect(() => {
-    fetchTestimonials();
-  }, []);
 
   const fetchTestimonials = () => {
     fetch("/api/testimonials")
@@ -86,8 +89,7 @@ export function Testimonials() {
       })
       .catch(() => {
         setTestimonials(DEFAULT_TESTIMONIALS);
-      })
-      .finally(() => setLoading(false));
+      });
   };
 
   const handleSubmitReview = async (e: React.FormEvent) => {
@@ -141,17 +143,6 @@ export function Testimonials() {
     return () => clearInterval(timer);
   }, [isAutoplay, list.length, nextTestimonial]);
 
-  if (loading) {
-    return (
-      <section id="testimonials" className="py-20 bg-gray-50 dark:bg-gray-900/50">
-        <div className="container mx-auto px-6 text-center text-gray-400">
-          <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          Loading testimonials...
-        </div>
-      </section>
-    );
-  }
-
   const current = list[activeIndex] || list[0];
 
   return (
@@ -176,13 +167,13 @@ export function Testimonials() {
             </span>
             <h2
               className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight"
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              style={{ fontFamily: "var(--font-playfair), serif" }}
             >
               Testimonials
             </h2>
             <p
               className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
-              style={{ fontFamily: "'Inter', sans-serif" }}
+              style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               What clients and project partners say about working with me.
             </p>
@@ -317,9 +308,9 @@ export function Testimonials() {
                   {/* Review text */}
                   <p
                     className="text-lg md:text-xl text-gray-700 dark:text-gray-200 mb-8 leading-relaxed italic"
-                    style={{ fontFamily: "'Inter', sans-serif" }}
+                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
-                    "{current.review}"
+                    &quot;{current.review}&quot;
                   </p>
 
                   {/* Project & Platform Tags */}
@@ -335,10 +326,14 @@ export function Testimonials() {
                   {/* Author info */}
                   <div className="flex items-center gap-4 border-t border-gray-100 dark:border-gray-700/60 pt-6">
                     {current.clientAvatarUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <Image
                         src={current.clientAvatarUrl}
                         alt={current.clientName}
+                        width={56}
+                        height={56}
+                        sizes="56px"
+                        loading="lazy"
+                        unoptimized
                         className="w-14 h-14 rounded-full object-cover border-2 border-indigo-500/30 shadow-md"
                       />
                     ) : (
@@ -349,13 +344,13 @@ export function Testimonials() {
                     <div>
                       <h3
                         className="font-bold text-lg text-gray-900 dark:text-white"
-                        style={{ fontFamily: "'Inter', sans-serif" }}
+                        style={{ fontFamily: "var(--font-inter), sans-serif" }}
                       >
                         {current.clientName}
                       </h3>
                       <p
                         className="text-gray-500 dark:text-gray-400 text-sm"
-                        style={{ fontFamily: "'Inter', sans-serif" }}
+                        style={{ fontFamily: "var(--font-inter), sans-serif" }}
                       >
                         {current.clientRole}
                       </p>

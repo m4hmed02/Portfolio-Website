@@ -1,0 +1,10 @@
+/* TEAM */
+Owner: Muhammad Ahmed
+Brand: ahmeddecodes
+Location: Islamabad, Pakistan
+
+/* CONTACT */
+Website: https://ahmeddecodes.vercel.app/
+GitHub: https://github.com/m4hmed02
+LinkedIn: https://www.linkedin.com/in/muhammad-ahmed27
+X: https://x.com/_mahmed_02

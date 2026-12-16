@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { Plus, Edit2, Trash2, Star } from "lucide-react";
 import { TestimonialItem, AlertState } from "./types";
 
@@ -231,9 +232,13 @@ export default function TestimonialsTab({
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-3 flex-1 min-w-0">
                     {t.clientAvatarUrl ? (
-                      <img
+                      <Image
                         src={t.clientAvatarUrl}
                         alt={t.clientName}
+                        width={48}
+                        height={48}
+                        sizes="48px"
+                        unoptimized
                         className="w-12 h-12 rounded-full object-cover flex-shrink-0 border-2 border-indigo-200"
                       />
                     ) : (
@@ -269,7 +274,7 @@ export default function TestimonialsTab({
                           {t.platform}
                         </span>
                       </div>
-                      <p className={`text-xs italic line-clamp-2 ${textMuted}`}>"{t.review}"</p>
+                      <p className={`text-xs italic line-clamp-2 ${textMuted}`}>&quot;{t.review}&quot;</p>
                     </div>
                   </div>
                   <div className="flex flex-col gap-2 flex-shrink-0">

@@ -53,10 +53,10 @@ export function Services() {
           transition={{ duration: 0.6 }}
           className="max-w-6xl mx-auto"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white" style={{ fontFamily: "var(--font-playfair), serif" }}>
             Services I Offer
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 text-center mb-12" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <p className="text-lg text-gray-600 dark:text-gray-400 text-center mb-12" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
             Comprehensive solutions for your web development needs
           </p>
 
@@ -73,10 +73,10 @@ export function Services() {
                 <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
                   <service.icon className="w-7 h-7 text-white" />
                 </div>
-                <h3 className="text-xl font-bold mb-3 dark:text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <h3 className="text-xl font-bold mb-3 dark:text-white" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                   {service.title}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                   {service.description}
                 </p>
               </motion.div>

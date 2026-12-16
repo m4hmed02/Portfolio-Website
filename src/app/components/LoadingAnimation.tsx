@@ -12,7 +12,7 @@ export function LoadingAnimation() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 2000);
+    }, 600);
 
     return () => clearTimeout(timer);
   }, []);
@@ -34,16 +34,16 @@ export function LoadingAnimation() {
         >
           <Image
             src={theme === "dark" ? "/logo_dark_theme.png" : "/logo_light_theme.png"}
-            alt="Logo"
+            alt="ahmeddecodes logo"
             width={120}
             height={120}
-            priority
+            sizes="120px"
             className={`object-contain `}
           />
           {/* Brand Name Text */}
           <span
             style={{
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: "var(--font-inter), sans-serif",
               fontWeight: 600,
               display: "inline-block",
             }}

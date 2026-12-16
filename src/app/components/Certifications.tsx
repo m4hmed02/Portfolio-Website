@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "motion/react";
+import Image from "next/image";
 import {
   Award,
   Calendar,
@@ -68,10 +69,12 @@ function CertImage({ src, alt }: { src: string; alt: string }) {
       )}
 
       {/* Actual image */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={src}
         alt={alt}
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        loading="lazy"
         referrerPolicy="no-referrer"
         className={`w-full h-full object-cover transition-all duration-500 ${
           status === "loaded" ? "opacity-100 scale-100" : "opacity-0 scale-105"
@@ -452,13 +455,13 @@ export function Certifications() {
           >
             <h2
               className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight"
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              style={{ fontFamily: "var(--font-playfair), serif" }}
             >
               Certifications
             </h2>
             <p
               className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
-              style={{ fontFamily: "'Inter', sans-serif" }}
+              style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               Professional credentials and courses I&apos;ve completed to expand
               my skill set.

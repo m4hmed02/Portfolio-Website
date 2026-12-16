@@ -1,0 +1,13 @@
+# Muhammad Ahmed (ahmeddecodes)
+
+Portfolio of Muhammad Ahmed, a full-stack MERN and mobile app developer based in Islamabad, Pakistan.
+
+## Profiles
+- Website: https://ahmeddecodes.vercel.app/
+- GitHub: https://github.com/m4hmed02
+- LinkedIn: https://www.linkedin.com/in/muhammad-ahmed27
+- X: https://x.com/_mahmed_02
+
+## Projects
+Project pages are listed in the site's sitemap at https://ahmeddecodes.vercel.app/sitemap.xml.
+Case-study fields that have not been supplied are marked as placeholders on their project pages.

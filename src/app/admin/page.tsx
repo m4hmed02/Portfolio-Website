@@ -98,7 +98,7 @@ export default function AdminDashboardPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Image src="/logo_light_theme.png" alt="Logo" width={45} height={45} priority className="object-contain" />
-            <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600 }} className="text-lg sm:text-xl tracking-tight">
+            <span style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600 }} className="text-lg sm:text-xl tracking-tight">
               <span className="text-gray-900">ahmed</span>
               <span className="bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent">decodes</span>
             </span>

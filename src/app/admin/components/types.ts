@@ -1,6 +1,7 @@
 export interface ProjectItem {
   _id: string;
   title: string;
+  slug?: string;
   description: string;
   thumbnailUrl: string;
   tags: string[];
@@ -8,6 +9,9 @@ export interface ProjectItem {
   demoUrl?: string;
   githubUrl?: string;
   featured: boolean;
+  problem?: string;
+  approach?: string;
+  result?: string;
 }
 
 export interface SkillItem {

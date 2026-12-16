@@ -49,10 +49,10 @@ export function Statistics() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "var(--font-playfair), serif" }}>
               Core Engineering Pillars
             </h2>
-            <p className="text-lg text-gray-400 max-w-2xl mx-auto" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
               Authentic engineering excellence, clean design, and reliable software delivery in every project.
             </p>
           </motion.div>
@@ -72,10 +72,10 @@ export function Statistics() {
                   <div className={`w-14 h-14 mb-6 rounded-2xl bg-gradient-to-br ${pillar.color} flex items-center justify-center shadow-lg`}>
                     <pillar.icon className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3" style={{ fontFamily: "'Inter', sans-serif" }}>
+                  <h3 className="text-xl font-bold text-white mb-3" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                     {pillar.title}
                   </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
+                  <p className="text-gray-400 text-sm leading-relaxed" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                     {pillar.description}
                   </p>
                 </div>

@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { ArrowDown, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { TypeAnimation } from 'react-type-animation';
 import { useEffect, useState } from "react";
+import { getPublicProfile } from "@/lib/profile-client";
 
 export function HeroTyping() {
   const [profile, setProfile] = useState({
@@ -15,12 +16,11 @@ export function HeroTyping() {
   });
 
   useEffect(() => {
-    fetch("/api/profile")
-      .then((res) => res.json())
+    getPublicProfile()
       .then((data) => {
         if (data.email) setProfile(data);
       })
-      .catch(() => { });
+      .catch(() => {});
   }, []);
 
   const whatsappLink = profile.whatsapp?.startsWith("http")
@@ -28,7 +28,10 @@ export function HeroTyping() {
     : `https://wa.me/${profile.whatsapp?.replace(/\+/g, "").replace(/\s+/g, "")}`;
 
   const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    document.getElementById(id)?.scrollIntoView({ behavior });
   };
 
   return (
@@ -36,24 +39,24 @@ export function HeroTyping() {
       {/* Decorative background elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-200/30 dark:bg-blue-900/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-200/30 dark:bg-purple-900/20 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-200/30 dark:bg-blue-900/20 rounded-full blur-3xl"></div>
       </div>
 
       <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-200 dark:to-white bg-clip-text text-transparent" style={{ fontFamily: "'Playfair Display', serif" }}>
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-200 dark:to-white bg-clip-text text-transparent" style={{ fontFamily: "var(--font-playfair), serif" }}>
               Muhammad Ahmed<br />
-              <span className="text-3xl md:text-5xl bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">Android & MERN Developer</span>
+              <span className="text-3xl md:text-5xl text-blue-600 dark:text-blue-400">Android & MERN Developer</span>
             </h1>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mb-4 h-20 flex items-center justify-center"
@@ -74,23 +77,23 @@ export function HeroTyping() {
               wrapper="p"
               speed={50}
               className="text-2xl md:text-3xl text-gray-700 dark:text-gray-300"
-              style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, display: 'inline-block' }}
+              style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, display: 'inline-block' }}
               repeat={Infinity}
             />
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
               Crafting scalable mobile and full-stack applications with modern technologies. As a dedicated Native Android expert and MERN Stack Developer, I specialize in Kotlin, Java, MongoDB, Express.js, React, and Node.js.
             </p>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
             className="flex flex-wrap gap-4 justify-center mb-12"
@@ -101,8 +104,8 @@ export function HeroTyping() {
                 e.preventDefault();
                 scrollToSection("contact");
               }}
-              className="px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
-              style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600 }}
+              className="px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-300"
+              style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600 }}
             >
               Get In Touch
             </a>
@@ -112,8 +115,8 @@ export function HeroTyping() {
                 e.preventDefault();
                 scrollToSection("projects");
               }}
-              className="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 border-2 border-gray-200 dark:border-gray-700"
-              style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600 }}
+              className="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 border-2 border-gray-200 dark:border-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-300"
+              style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600 }}
             >
               View Projects
             </a>
@@ -149,15 +152,17 @@ export function HeroTyping() {
         </div>
       </div>
 
-      <motion.div
+      <motion.button
+        type="button"
+        aria-label="Scroll to About section"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 1, repeat: Infinity, repeatType: "reverse", repeatDelay: 1 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 border-0 bg-transparent p-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-300"
         onClick={() => scrollToSection("about")}
       >
         <ArrowDown className="w-6 h-6 text-gray-400 dark:text-gray-500" />
-      </motion.div>
+      </motion.button>
     </section>
   );
 }

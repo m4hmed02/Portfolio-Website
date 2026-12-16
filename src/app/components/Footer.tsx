@@ -4,6 +4,7 @@ import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { useTheme } from "./ThemeContext";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { getPublicProfile } from "@/lib/profile-client";
 
 export function Footer() {
   const { theme } = useTheme();
@@ -15,8 +16,7 @@ export function Footer() {
   });
 
   useEffect(() => {
-    fetch("/api/profile")
-      .then((res) => res.json())
+    getPublicProfile()
       .then((data) => {
         if (data.email) setProfile(data);
       })
@@ -36,15 +36,15 @@ export function Footer() {
               <a className="flex items-center" aria-label="Home">
                 <Image
                   src={"/logo_dark_theme.png"}
-                  alt="Logo"
+                  alt="ahmeddecodes logo"
                   width={50}
                   height={50}
-                  priority
+                  sizes="50px"
                   className={`object-contain`}
                 />
                 <span
                   style={{
-                    fontFamily: "'Inter', sans-serif",
+                    fontFamily: "var(--font-inter), sans-serif",
                     fontWeight: 600,
                     display: "inline-block",
                   }}
@@ -57,7 +57,7 @@ export function Footer() {
                 </span>
               </a>
               <div>
-                <h3 className="text-2xl font-bold mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>
+                <h3 className="text-2xl font-bold mb-1" style={{ fontFamily: "var(--font-playfair), serif" }}>
                   Muhammad Ahmed
                 </h3>
                 <p className="text-gray-400 text-sm">Full-Stack Android & MERN Developer</p>
@@ -111,7 +111,7 @@ export function Footer() {
           </div>
 
           <div className="border-t border-gray-800 dark:border-gray-900 mt-8 pt-8 text-center">
-            <p className="text-gray-400 text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <p className="text-gray-400 text-sm" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
               © {new Date().getFullYear()} Muhammad Ahmed. All rights reserved.
             </p>
           </div>

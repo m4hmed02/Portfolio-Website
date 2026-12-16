@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { Mail, MessageCircle, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { useState, useEffect } from "react";
+import { getPublicProfile } from "@/lib/profile-client";
 
 export function Contact() {
   const [profile, setProfile] = useState({
@@ -20,8 +21,7 @@ export function Contact() {
   const [errorMsg, setErrorMsg] = useState("");
 
   useEffect(() => {
-    fetch("/api/profile")
-      .then((res) => res.json())
+    getPublicProfile()
       .then((data) => {
         if (data.email) setProfile(data);
       })
@@ -73,11 +73,11 @@ export function Contact() {
           transition={{ duration: 0.6 }}
           className="max-w-6xl mx-auto"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white" style={{ fontFamily: "var(--font-playfair), serif" }}>
             Get In Touch
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 text-center mb-12 max-w-3xl mx-auto" style={{ fontFamily: "'Inter', sans-serif" }}>
-            Have a project in mind? Let's work together to create something amazing.
+          <p className="text-lg text-gray-600 dark:text-gray-400 text-center mb-12 max-w-3xl mx-auto" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
+            Have a project in mind? Let&apos;s work together to create something amazing.
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -90,11 +90,11 @@ export function Contact() {
               className="space-y-8"
             >
               <div>
-                <h3 className="text-2xl font-bold mb-4 dark:text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
+                <h3 className="text-2xl font-bold mb-4 dark:text-white" style={{ fontFamily: "var(--font-playfair), serif" }}>
                   Contact Information
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-8" style={{ fontFamily: "'Inter', sans-serif" }}>
-                  Feel free to reach out through any of these channels. I'm always open to discussing new projects and opportunities.
+                <p className="text-gray-600 dark:text-gray-400 mb-8" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
+                  Feel free to reach out through any of these channels. I&apos;m always open to discussing new projects and opportunities.
                 </p>
               </div>
 
@@ -107,9 +107,9 @@ export function Contact() {
                     <div className="w-12 h-12 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-800 dark:to-gray-700 rounded-xl flex items-center justify-center group-hover:shadow-lg transition-all duration-300">
                       <Mail className="w-5 h-5 text-gray-900 dark:text-white" />
                     </div>
-                    <div>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-1" style={{ fontFamily: "'Inter', sans-serif" }}>Email</p>
-                      <p className="text-gray-900 dark:text-white font-medium text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>{profile.email}</p>
+                    <div className="min-w-0">
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-1" style={{ fontFamily: "var(--font-inter), sans-serif" }}>Email</p>
+                      <p className="text-gray-900 dark:text-white font-medium text-sm break-words" style={{ fontFamily: "var(--font-inter), sans-serif" }}>{profile.email}</p>
                     </div>
                   </a>
                 )}
@@ -125,8 +125,8 @@ export function Contact() {
                       <MessageCircle className="w-5 h-5 text-gray-900 dark:text-white" />
                     </div>
                     <div>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-1" style={{ fontFamily: "'Inter', sans-serif" }}>WhatsApp</p>
-                      <p className="text-gray-900 dark:text-white font-medium text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>{profile.whatsapp}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-1" style={{ fontFamily: "var(--font-inter), sans-serif" }}>WhatsApp</p>
+                      <p className="text-gray-900 dark:text-white font-medium text-sm" style={{ fontFamily: "var(--font-inter), sans-serif" }}>{profile.whatsapp}</p>
                     </div>
                   </a>
                 )}
@@ -137,8 +137,8 @@ export function Contact() {
                       <MapPin className="w-5 h-5 text-gray-900 dark:text-white" />
                     </div>
                     <div>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-1" style={{ fontFamily: "'Inter', sans-serif" }}>Location</p>
-                      <p className="text-gray-900 dark:text-white font-medium text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>{profile.location}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-1" style={{ fontFamily: "var(--font-inter), sans-serif" }}>Location</p>
+                      <p className="text-gray-900 dark:text-white font-medium text-sm" style={{ fontFamily: "var(--font-inter), sans-serif" }}>{profile.location}</p>
                     </div>
                   </div>
                 )}
@@ -154,7 +154,7 @@ export function Contact() {
             >
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
+                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                     Name
                   </label>
                   <input
@@ -165,13 +165,13 @@ export function Contact() {
                     onChange={handleChange}
                     required
                     className="w-full px-4 py-3 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-800 dark:to-gray-700 dark:text-white border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 dark:focus:ring-white focus:border-transparent transition-all"
-                    style={{ fontFamily: "'Inter', sans-serif" }}
+                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     placeholder="Your name"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                     Email
                   </label>
                   <input
@@ -182,13 +182,13 @@ export function Contact() {
                     onChange={handleChange}
                     required
                     className="w-full px-4 py-3 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-800 dark:to-gray-700 dark:text-white border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 dark:focus:ring-white focus:border-transparent transition-all"
-                    style={{ fontFamily: "'Inter', sans-serif" }}
+                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     placeholder="your.email@example.com"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
+                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                     Message
                   </label>
                   <textarea
@@ -199,20 +199,20 @@ export function Contact() {
                     required
                     rows={5}
                     className="w-full px-4 py-3 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-800 dark:to-gray-700 dark:text-white border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 dark:focus:ring-white focus:border-transparent transition-all resize-none"
-                    style={{ fontFamily: "'Inter', sans-serif" }}
+                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
                     placeholder="Tell me about your project..."
                   />
                 </div>
 
                 {/* Status feedback */}
                 {status === "success" && (
-                  <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-sm font-medium bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-700 rounded-xl px-4 py-3">
+                  <div role="status" aria-live="polite" className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-sm font-medium bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-700 rounded-xl px-4 py-3">
                     <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-                    Message sent! I'll get back to you soon.
+                    Message sent! I&apos;ll get back to you soon.
                   </div>
                 )}
                 {status === "error" && (
-                  <div className="flex items-center gap-2 text-red-600 dark:text-red-400 text-sm font-medium bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-700 rounded-xl px-4 py-3">
+                  <div role="alert" className="flex items-center gap-2 text-red-600 dark:text-red-400 text-sm font-medium bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-700 rounded-xl px-4 py-3">
                     <AlertCircle className="w-4 h-4 flex-shrink-0" />
                     {errorMsg || "Something went wrong. Please try again."}
                   </div>
@@ -222,7 +222,7 @@ export function Contact() {
                   type="submit"
                   disabled={status === "loading"}
                   className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100"
-                  style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600 }}
+                  style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600 }}
                 >
                   {status === "loading" ? (
                     <>

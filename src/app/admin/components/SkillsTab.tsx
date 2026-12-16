@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { Plus, Edit2, Trash2 } from "lucide-react";
 import { formatGoogleDriveUrl } from "@/lib/gdrive";
 import { SkillItem, AlertState } from "./types";
@@ -121,9 +122,13 @@ export default function SkillsTab({
               <div key={s._id} className={`border rounded-xl p-4 flex items-center justify-between ${cardBg}`}>
                 <div className="flex items-center gap-3">
                   {s.iconUrl ? (
-                    <img
+                    <Image
                       src={formatGoogleDriveUrl(s.iconUrl)}
                       alt={s.name}
+                      width={40}
+                      height={40}
+                      sizes="40px"
+                      unoptimized
                       className="w-10 h-10 object-contain rounded-lg border p-1"
                     />
                   ) : (
