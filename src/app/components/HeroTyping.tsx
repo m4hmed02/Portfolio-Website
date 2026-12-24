@@ -40,7 +40,7 @@ export function HeroTyping() {
 
   return (
     <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-stone-50 dark:bg-[#111827]">
-      <div className="container mx-auto px-6 pt-16 pb-16 sm:pt-28 sm:pb-20 relative z-10">
+      <div className="container mx-auto px-6 pt-10 pb-16 sm:pt-28 sm:pb-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={false}
