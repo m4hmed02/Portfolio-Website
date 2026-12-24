@@ -1,7 +1,11 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowDown, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import EmailIcon from "@mui/icons-material/Email";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import { TypeAnimation } from 'react-type-animation';
 import { useEffect, useState } from "react";
 import { getPublicProfile } from "@/lib/profile-client";
@@ -35,23 +39,23 @@ export function HeroTyping() {
   };
 
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      {/* Decorative background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-200/30 dark:bg-blue-900/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-200/30 dark:bg-blue-900/20 rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
+    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-stone-50 dark:bg-[#111827]">
+      <div className="container mx-auto px-6 pt-24 pb-16 sm:pt-28 sm:pb-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-200 dark:to-white bg-clip-text text-transparent" style={{ fontFamily: "var(--font-playfair), serif" }}>
+            <h1 className="text-2xl sm:text-5xl md:text-7xl font-bold mb-4 text-gray-900 dark:text-stone-100" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
               Muhammad Ahmed<br />
-              <span className="text-3xl md:text-5xl text-blue-600 dark:text-blue-400">Android & MERN Developer</span>
+              <span className="text-xl sm:text-2xl md:text-3xl leading-tight text-[#426b91] dark:text-[#9ab0c7]">
+                Turning Business{" "}
+                <br className="sm:hidden" />
+                Challenges into{" "}
+                <br className="sm:hidden" />
+                Digital Solutions
+              </span>
             </h1>
           </motion.div>
 
@@ -59,25 +63,23 @@ export function HeroTyping() {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-4 h-20 flex items-center justify-center"
+            className="mb-2 h-16 sm:h-20 flex items-center justify-center"
           >
             <TypeAnimation
               sequence={[
-                'Native Android App Developer',
+                'Web, Mobile & Desktop Applications',
                 2000,
-                'MERN Stack Web Developer',
+                'Turning Ideas into Working Software',
                 2000,
-                'Kotlin & Java Mobile App Developer',
+                'Digital Products for Real Business Needs',
                 2000,
-                'Full Stack Engineer',
-                2000,
-                'Backend Developer',
+                'Building Tools That Make Work Easier',
                 2000,
               ]}
               wrapper="p"
               speed={50}
-              className="text-2xl md:text-3xl text-gray-700 dark:text-gray-300"
-              style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, display: 'inline-block' }}
+              className="w-full max-w-full text-balance text-center text-base sm:text-xl md:text-3xl text-gray-700 dark:text-gray-300"
+              style={{ fontFamily: "var(--font-manrope), sans-serif", fontWeight: 600, display: "block" }}
               repeat={Infinity}
             />
           </motion.div>
@@ -87,8 +89,8 @@ export function HeroTyping() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
-              Crafting scalable mobile and full-stack applications with modern technologies. As a dedicated Native Android expert and MERN Stack Developer, I specialize in Kotlin, Java, MongoDB, Express.js, React, and Node.js.
+            <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto" style={{ fontFamily: "var(--font-manrope), sans-serif" }}>
+              A clear process, thoughtful execution, and a digital solution built around your goals.
             </p>
           </motion.div>
 
@@ -96,7 +98,7 @@ export function HeroTyping() {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
-            className="flex flex-wrap gap-4 justify-center mb-12"
+            className="flex justify-center gap-3 mb-6"
           >
             <a
               href="#contact"
@@ -104,10 +106,11 @@ export function HeroTyping() {
                 e.preventDefault();
                 scrollToSection("contact");
               }}
-              className="px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-300"
-              style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600 }}
+              className="group inline-flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#426b91] px-2.5 py-3 text-[13px] font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-[#355875] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-300 sm:flex-none sm:px-8 sm:py-4 sm:text-base"
+              style={{ fontFamily: "var(--font-manrope), sans-serif", fontWeight: 600 }}
             >
               Get In Touch
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </a>
             <a
               href="#projects"
@@ -115,10 +118,11 @@ export function HeroTyping() {
                 e.preventDefault();
                 scrollToSection("projects");
               }}
-              className="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 border-2 border-gray-200 dark:border-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-300"
-              style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600 }}
+              className="group inline-flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-gray-300 bg-white px-2.5 py-3 text-[13px] font-semibold text-gray-900 transition-colors duration-200 hover:bg-stone-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:border-gray-700 dark:bg-[#192231] dark:text-stone-100 dark:hover:bg-[#202d3f] dark:focus-visible:outline-blue-300 sm:flex-none sm:px-8 sm:py-4 sm:text-base"
+              style={{ fontFamily: "var(--font-manrope), sans-serif", fontWeight: 600 }}
             >
               View Projects
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </motion.div>
 
@@ -126,26 +130,28 @@ export function HeroTyping() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.8 }}
-            className="flex gap-6 justify-center"
+            role="group"
+            aria-label="Contact and social links"
+            className="flex flex-wrap justify-center gap-3"
           >
             {profile.email && (
-              <a href={`mailto:${profile.email}`} aria-label="Send Email" className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:shadow-lg transition-all duration-300">
-                <Mail className="w-5 h-5" />
+              <a href={`mailto:${profile.email}`} aria-label="Send Email" className="flex h-12 w-12 items-center justify-center rounded-xl border border-stone-200 bg-white text-gray-600 transition-colors hover:border-[#426b91] hover:text-[#426b91] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-gray-700 dark:bg-[#192231] dark:text-gray-300 dark:hover:border-[#9ab0c7] dark:hover:text-[#9ab0c7] dark:focus-visible:outline-blue-300">
+                <EmailIcon aria-hidden="true" className="h-6 w-6" />
               </a>
             )}
             {profile.whatsapp && (
-              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:shadow-lg transition-all duration-300">
-                <MessageCircle className="w-5 h-5" />
+              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="flex h-12 w-12 items-center justify-center rounded-xl border border-stone-200 bg-white text-gray-600 transition-colors hover:border-[#426b91] hover:text-[#426b91] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-gray-700 dark:bg-[#192231] dark:text-gray-300 dark:hover:border-[#9ab0c7] dark:hover:text-[#9ab0c7] dark:focus-visible:outline-blue-300">
+                <WhatsAppIcon aria-hidden="true" className="h-6 w-6" />
               </a>
             )}
             {profile.github && (
-              <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="View GitHub Profile" className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:shadow-lg transition-all duration-300">
-                <Github className="w-5 h-5" />
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="View GitHub Profile" className="flex h-12 w-12 items-center justify-center rounded-xl border border-stone-200 bg-white text-gray-600 transition-colors hover:border-[#426b91] hover:text-[#426b91] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-gray-700 dark:bg-[#192231] dark:text-gray-300 dark:hover:border-[#9ab0c7] dark:hover:text-[#9ab0c7] dark:focus-visible:outline-blue-300">
+                <GitHubIcon aria-hidden="true" className="h-6 w-6" />
               </a>
             )}
             {profile.linkedin && (
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="View LinkedIn Profile" className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:shadow-lg transition-all duration-300">
-                <Linkedin className="w-5 h-5" />
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="View LinkedIn Profile" className="flex h-12 w-12 items-center justify-center rounded-xl border border-stone-200 bg-white text-gray-600 transition-colors hover:border-[#426b91] hover:text-[#426b91] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-gray-700 dark:bg-[#192231] dark:text-gray-300 dark:hover:border-[#9ab0c7] dark:hover:text-[#9ab0c7] dark:focus-visible:outline-blue-300">
+                <LinkedInIcon aria-hidden="true" className="h-6 w-6" />
               </a>
             )}
           </motion.div>
@@ -157,7 +163,7 @@ export function HeroTyping() {
         aria-label="Scroll to About section"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 1, repeat: Infinity, repeatType: "reverse", repeatDelay: 1 }}
+        transition={{ duration: 0.6, delay: 1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 border-0 bg-transparent p-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-300"
         onClick={() => scrollToSection("about")}
       >

@@ -22,7 +22,7 @@ export function Projects() {
   ];
 
   return (
-    <section id="projects" className="py-20 bg-gradient-to-br from-slate-50 via-white to-blue-50 dark:from-gray-800 dark:via-gray-900 dark:to-gray-800">
+    <section id="projects" className="py-20 bg-stone-50 dark:bg-[#111827]">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -31,10 +31,10 @@ export function Projects() {
           transition={{ duration: 0.6 }}
           className="max-w-6xl mx-auto"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white" style={{ fontFamily: "var(--font-playfair), serif" }}>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
             Featured Projects
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 text-center mb-12" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
+          <p className="text-lg text-gray-600 dark:text-gray-400 text-center mb-12" style={{ fontFamily: "var(--font-manrope), sans-serif" }}>
             Showcasing my expertise in building scalable web applications
           </p>
 
@@ -66,11 +66,11 @@ export function Projects() {
 
                 {/* Project Content */}
                 <div className="p-6">
-                  <h3 className="text-2xl font-bold mb-3 dark:text-white" style={{ fontFamily: "var(--font-playfair), serif" }}>
+                  <h3 className="text-2xl font-bold mb-3 dark:text-white" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
                     {project.title}
                   </h3>
 
-                  <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm leading-relaxed" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
+                  <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm leading-relaxed" style={{ fontFamily: "var(--font-manrope), sans-serif" }}>
                     {project.description}
                   </p>
 
@@ -79,8 +79,8 @@ export function Projects() {
                     {project.features.map((feature) => (
                       <span
                         key={feature}
-                        className="px-3 py-1 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-700 dark:to-gray-600 rounded-lg text-xs text-gray-700 dark:text-gray-300"
-                        style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 500 }}
+                        className="px-3 py-1 bg-stone-100 dark:bg-[#202d3f] border border-stone-200 dark:border-gray-700 rounded-lg text-xs text-gray-700 dark:text-gray-300"
+                        style={{ fontFamily: "var(--font-manrope), sans-serif", fontWeight: 500 }}
                       >
                         {feature}
                       </span>
@@ -93,7 +93,7 @@ export function Projects() {
                       <span
                         key={tech}
                         className="px-3 py-1 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full text-xs"
-                        style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 500 }}
+                        style={{ fontFamily: "var(--font-manrope), sans-serif", fontWeight: 500 }}
                       >
                         {tech}
                       </span>
@@ -104,11 +104,11 @@ export function Projects() {
                   <div className="flex gap-3">
                     <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-300">
                       <ExternalLink className="w-4 h-4" />
-                      <span className="text-sm" style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600 }}>Demo</span>
+                      <span className="text-sm" style={{ fontFamily: "var(--font-manrope), sans-serif", fontWeight: 600 }}>Demo</span>
                     </button>
                     <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-xl hover:bg-gray-50 dark:hover:bg-gray-600 transition-all duration-300 border-2 border-gray-200 dark:border-gray-600">
                       <Github className="w-4 h-4" />
-                      <span className="text-sm" style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600 }}>Code</span>
+                      <span className="text-sm" style={{ fontFamily: "var(--font-manrope), sans-serif", fontWeight: 600 }}>Code</span>
                     </button>
                   </div>
                 </div>

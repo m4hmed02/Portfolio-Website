@@ -98,7 +98,7 @@ export default function TestimonialsTab({
           {editingTestimonialId ? "Edit Testimonial" : "Add Testimonial"}
         </h2>
         <form onSubmit={handleSaveTestimonial} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className={labelCls}>Client Name *</label>
               <input
@@ -129,7 +129,7 @@ export default function TestimonialsTab({
               className={inputCls}
             />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className={labelCls}>Project Name *</label>
               <input

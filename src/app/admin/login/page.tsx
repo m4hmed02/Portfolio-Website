@@ -1,8 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, User, KeyRound, AlertCircle, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { User, KeyRound, AlertCircle, ArrowRight, ArrowLeft, Moon, ShieldCheck, Sun } from "lucide-react";
+import { useTheme } from "../../components/ThemeContext";
 
 export default function AdminLoginPage() {
   const [username, setUsername] = useState("");
@@ -10,6 +13,7 @@ export default function AdminLoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const { theme, toggleTheme } = useTheme();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,58 +43,85 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Soft Background Accents */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-200/50 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-200/50 rounded-full blur-3xl pointer-events-none" />
+    <main className="admin-shell relative flex min-h-screen items-center justify-center overflow-hidden bg-stone-50 p-4 text-gray-900 dark:bg-[#111827] dark:text-white">
+      <div className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-[#9ab0c7]/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-36 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#426b91]/15 blur-3xl" />
 
-      <div className="max-w-md w-full bg-white border border-gray-200 rounded-2xl p-8 shadow-xl relative z-10">
-        <div className="flex flex-col items-center text-center mb-8">
-          <div className="w-16 h-16 bg-gradient-to-tr from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-md mb-4">
-            <Lock className="w-8 h-8 text-white" />
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900">Admin Portal</h1>
-          <p className="text-sm text-gray-500 mt-1">Sign in to manage portfolio skills & projects</p>
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+        className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-xl border border-stone-200 bg-white text-gray-600 shadow-sm transition-colors hover:bg-stone-100 dark:border-gray-700 dark:bg-[#192231] dark:text-gray-300 dark:hover:bg-[#202d3f] sm:right-6 sm:top-6"
+      >
+        {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      </button>
+
+      <section className="relative z-10 w-full max-w-md rounded-3xl border border-stone-200 bg-white p-6 shadow-[0_24px_70px_-35px_rgba(15,23,42,0.35)] dark:border-gray-700 dark:bg-[#192231] sm:p-9">
+        <Link href="/" aria-label="Go to ahmeddecodes home" className="inline-flex rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#426b91]">
+          <Image
+            src={theme === "dark" ? "/brand-logo-dark.svg" : "/brand-logo-light.svg"}
+            alt="ahmeddecodes"
+            width={190}
+            height={33}
+            className="h-auto w-44 object-contain"
+          />
+        </Link>
+
+        <div className="mb-7 mt-8">
+          <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#426b91] dark:border-gray-700 dark:bg-[#202d3f] dark:text-[#9ab0c7]">
+            <ShieldCheck className="h-4 w-4" />
+            Secure admin access
+          </span>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-gray-900 dark:text-white" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
+            Admin Portal
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+            Sign in to manage your portfolio content.
+          </p>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3 text-red-600 text-sm font-medium">
+          <div role="alert" className="mb-6 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300">
             <AlertCircle className="w-5 h-5 flex-shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
-        <form onSubmit={handleLogin} className="space-y-5">
+        <form onSubmit={handleLogin} className="space-y-5" aria-label="Admin sign in">
           <div>
-            <label className="block text-xs font-semibold uppercase text-gray-500 tracking-wider mb-2">
+            <label htmlFor="admin-username" className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
               Username
             </label>
             <div className="relative">
-              <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <User aria-hidden="true" className="absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#426b91] dark:text-[#9ab0c7]" />
               <input
+                id="admin-username"
                 type="text"
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
+                autoComplete="username"
                 placeholder="Enter username"
-                className="w-full bg-white border border-gray-300 rounded-xl py-3 pl-11 pr-4 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 transition-all"
+                className="w-full rounded-xl border border-stone-200 bg-stone-50 py-3 pl-11 pr-4 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-[#426b91] focus:ring-4 focus:ring-[#426b91]/10 dark:border-gray-700 dark:bg-[#111827] dark:text-white dark:placeholder:text-gray-500"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase text-gray-500 tracking-wider mb-2">
+            <label htmlFor="admin-password" className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
               Password
             </label>
             <div className="relative">
-              <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <KeyRound aria-hidden="true" className="absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#426b91] dark:text-[#9ab0c7]" />
               <input
+                id="admin-password"
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
                 placeholder="Enter password"
-                className="w-full bg-white border border-gray-300 rounded-xl py-3 pl-11 pr-4 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 transition-all"
+                className="w-full rounded-xl border border-stone-200 bg-stone-50 py-3 pl-11 pr-4 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-[#426b91] focus:ring-4 focus:ring-[#426b91]/10 dark:border-gray-700 dark:bg-[#111827] dark:text-white dark:placeholder:text-gray-500"
               />
             </div>
           </div>
@@ -98,7 +129,8 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-medium py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-all disabled:opacity-50 cursor-pointer"
+            aria-busy={loading}
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#426b91] px-4 py-3 font-semibold text-white shadow-sm transition-all hover:bg-[#355875] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#426b91] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? (
               <span className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent" />
@@ -109,7 +141,11 @@ export default function AdminLoginPage() {
             )}
           </button>
         </form>
-      </div>
-    </div>
+        <Link href="/" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition-colors hover:text-[#426b91] dark:text-gray-400 dark:hover:text-[#9ab0c7]">
+          <ArrowLeft className="h-4 w-4" />
+          Back to portfolio
+        </Link>
+      </section>
+    </main>
   );
 }

@@ -14,6 +14,7 @@ import {
 import { useState, useEffect, useCallback, useRef } from "react";
 import { formatGoogleDriveUrl } from "@/lib/gdrive";
 import type { ProjectData } from "@/lib/portfolio-data";
+import { ExpandableText } from "./ExpandableText";
 
 type Project = ProjectData;
 
@@ -25,16 +26,16 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="w-full h-full relative">
       {status === "loading" && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-50 to-slate-50 dark:from-gray-800 dark:to-gray-900">
-        <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
-          <Loader2 className="w-5 h-5 text-blue-600 dark:text-blue-400 animate-spin" />
+        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-stone-100 to-blue-50 dark:from-[#202d3f] dark:to-[#111827]">
+        <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/50 flex items-center justify-center">
+          <Loader2 className="w-5 h-5 text-[#426b91] dark:text-[#9ab0c7] animate-spin" />
           </div>
         </div>
       )}
       {status === "error" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-blue-50 to-slate-50 dark:from-gray-800 dark:to-gray-900">
-          <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
-            <Layers className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-stone-100 to-blue-50 dark:from-[#202d3f] dark:to-[#111827]">
+          <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950/50 flex items-center justify-center">
+            <Layers className="w-6 h-6 text-[#426b91] dark:text-[#9ab0c7]" />
           </div>
           <span className="text-xs text-gray-400 dark:text-gray-500">No preview</span>
         </div>
@@ -59,9 +60,13 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
 /* ─── Project Card ────────────────────────────────────────── */
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-gray-800/60 backdrop-blur-sm rounded-3xl border border-gray-100 dark:border-gray-700/50 overflow-hidden group transition-all duration-300 hover:border-blue-200 dark:hover:border-blue-700/50 hover:shadow-xl hover:shadow-blue-50 dark:hover:shadow-none">
+    <motion.div
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
+      className="flex flex-col h-full bg-white dark:bg-[#192231] rounded-3xl border border-stone-200 dark:border-gray-700 overflow-hidden group shadow-sm hover:shadow-xl hover:border-[#9ab0c7] dark:hover:border-[#426b91] transition-all duration-200"
+    >
       {/* Thumbnail */}
-      <div className="relative h-52 overflow-hidden bg-gradient-to-br from-blue-50 to-slate-50 dark:from-gray-800 dark:to-gray-900 flex-shrink-0">
+      <div className="relative h-52 overflow-hidden bg-gradient-to-br from-stone-100 to-blue-50 dark:from-[#202d3f] dark:to-[#111827] flex-shrink-0">
         <ProjectImage src={project.thumbnailUrl} alt={project.title} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
 
@@ -74,7 +79,7 @@ function ProjectCard({ project }: { project: Project }) {
         )}
 
         {/* Category pill */}
-        <span className="absolute bottom-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold bg-blue-600/90 text-white backdrop-blur-sm">
+        <span className="absolute bottom-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#426b91]/95 text-white backdrop-blur-sm">
           {project.category}
         </span>
       </div>
@@ -83,19 +88,19 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="flex flex-col flex-1 p-6">
         <h3
           className="text-lg font-bold text-gray-900 dark:text-white mb-2 leading-snug line-clamp-2"
-          style={{ fontFamily: "var(--font-playfair), serif" }}
+          style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
         >
-          <a href={`/projects/${project.slug}`} className="hover:text-blue-600 dark:hover:text-blue-400">
+          <a href={`/projects/${project.slug}`} className="transition-colors hover:text-[#426b91] dark:hover:text-[#9ab0c7]">
             {project.title}
           </a>
         </h3>
 
-        <p
-          className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed line-clamp-3 mb-4"
-          style={{ fontFamily: "var(--font-inter), sans-serif" }}
-        >
-          {project.description}
-        </p>
+        <ExpandableText
+          text={project.description}
+          lines={3}
+          className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed"
+          style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+        />
 
         {/* Tags */}
         {project.tags?.length > 0 && (
@@ -103,7 +108,7 @@ function ProjectCard({ project }: { project: Project }) {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-0.5 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full text-[11px] font-medium"
+                className="px-2.5 py-1 bg-blue-50 dark:bg-blue-950/40 text-[#355875] dark:text-blue-200 border border-blue-100 dark:border-blue-900 rounded-full text-[11px] font-semibold"
               >
                 {tag}
               </span>
@@ -121,13 +126,13 @@ function ProjectCard({ project }: { project: Project }) {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-blue-200 dark:hover:shadow-blue-900/30"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#426b91] hover:bg-[#355875] text-white rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-lg"
             >
               <ExternalLink className="w-4 h-4" />
               Live Demo
             </a>
           ) : (
-            <div className="flex-1 flex items-center justify-center px-4 py-2.5 bg-gray-50 dark:bg-gray-700/50 text-gray-400 dark:text-gray-500 rounded-xl text-sm font-medium border border-dashed border-gray-200 dark:border-gray-700">
+            <div className="flex-1 flex items-center justify-center px-4 py-2.5 bg-stone-50 dark:bg-[#111827] text-gray-400 dark:text-gray-500 rounded-xl text-sm font-medium border border-dashed border-stone-200 dark:border-gray-700">
               Demo soon
             </div>
           )}
@@ -136,19 +141,19 @@ function ProjectCard({ project }: { project: Project }) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-xl text-sm font-semibold border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-300 transition-all duration-200"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-[#202d3f] text-gray-900 dark:text-white rounded-xl text-sm font-semibold border border-stone-200 dark:border-gray-700 hover:bg-stone-50 dark:hover:bg-[#28374b] hover:border-[#9ab0c7] transition-all duration-200"
             >
               <Github className="w-4 h-4" />
               Code
             </a>
           ) : (
-            <div className="flex-1 flex items-center justify-center px-4 py-2.5 bg-gray-50 dark:bg-gray-700/50 text-gray-400 dark:text-gray-500 rounded-xl text-sm font-medium border border-dashed border-gray-200 dark:border-gray-700">
+            <div className="flex-1 flex items-center justify-center px-4 py-2.5 bg-stone-50 dark:bg-[#111827] text-gray-400 dark:text-gray-500 rounded-xl text-sm font-medium border border-dashed border-stone-200 dark:border-gray-700">
               Private
             </div>
           )}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -245,12 +250,8 @@ export function ProjectsWithFilter({
   return (
     <section
       id="projects"
-      className="py-24 bg-gradient-to-br from-slate-50 via-white to-blue-50 dark:from-gray-800 dark:via-gray-900 dark:to-gray-800 relative overflow-hidden"
+      className="py-24 bg-stone-50 dark:bg-[#111827] relative overflow-hidden"
     >
-      {/* Background glows */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -263,13 +264,13 @@ export function ProjectsWithFilter({
           <div className="text-center mb-10">
             <h2
               className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight"
-              style={{ fontFamily: "var(--font-playfair), serif" }}
+              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
             >
               Featured Projects
             </h2>
             <p
               className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
-              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               Showcasing my expertise in building scalable web applications
             </p>
@@ -284,10 +285,10 @@ export function ProjectsWithFilter({
                 aria-pressed={activeFilter === filter.id}
                 className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${
                   activeFilter === filter.id
-                      ? "bg-blue-600 text-white shadow-lg shadow-blue-200 dark:shadow-blue-900/30 scale-105"
-                      : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-700 hover:text-blue-600 dark:hover:text-blue-400"
-                  } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-300`}
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                      ? "bg-[#426b91] text-white shadow-sm"
+                      : "bg-white dark:bg-[#192231] text-gray-700 dark:text-gray-300 border border-stone-200 dark:border-gray-700 hover:border-[#9ab0c7] dark:hover:border-[#426b91] hover:text-[#355875] dark:hover:text-[#9ab0c7]"
+                  } focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#426b91] dark:focus-visible:outline-blue-300`}
+                style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               >
                 {filter.label}
               </button>
@@ -297,11 +298,12 @@ export function ProjectsWithFilter({
           {/* Loading */}
           {/* Empty states */}
           {projects.length === 0 && (
-            <div className="text-center py-20 flex flex-col items-center gap-3">
-              <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/40 flex items-center justify-center">
-                <Layers className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+            <div className="max-w-2xl mx-auto text-center py-14 sm:py-16 px-6 flex flex-col items-center gap-3 rounded-3xl border border-dashed border-stone-300 dark:border-gray-700 bg-white/70 dark:bg-[#192231]/70">
+              <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 flex items-center justify-center">
+                <Layers className="w-8 h-8 text-[#426b91] dark:text-[#9ab0c7]" />
               </div>
-              <p className="font-medium text-gray-500 dark:text-gray-400">No projects yet. Check back soon!</p>
+              <p className="font-semibold text-gray-800 dark:text-gray-100">Projects are on the way</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">I&apos;m preparing a showcase of selected work. Check back soon.</p>
             </div>
           )}
 
@@ -345,7 +347,7 @@ export function ProjectsWithFilter({
               {/* Bottom row — dots centered, arrows right */}
               <div className="flex items-center justify-between mt-10">
                 {/* Left spacer to balance arrows width */}
-                <div className="w-24 flex-shrink-0" />
+                <div className="w-8 flex-shrink-0 sm:w-24" />
 
                 {/* Dots */}
                 <div className="flex items-center gap-2">
@@ -357,8 +359,8 @@ export function ProjectsWithFilter({
                         aria-label={`Go to slide ${i + 1}`}
                         className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                           i === currentIndex
-                            ? "bg-blue-600 dark:bg-blue-400 w-8"
-                            : "w-2.5 bg-gray-300 dark:bg-gray-700 hover:bg-gray-400 dark:hover:bg-gray-600"
+                            ? "bg-[#426b91] dark:bg-[#9ab0c7] w-8"
+                            : "w-2.5 bg-gray-300 dark:bg-gray-700 hover:bg-[#9ab0c7] dark:hover:bg-[#426b91]"
                         }`}
                       />
                     ))}
@@ -373,7 +375,7 @@ export function ProjectsWithFilter({
                     className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 shadow-sm ${
                       currentIndex === 0
                         ? "border-gray-200 dark:border-gray-800 text-gray-300 dark:text-gray-700 cursor-not-allowed bg-white dark:bg-gray-800"
-                        : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-blue-600 hover:text-white hover:border-blue-600 dark:hover:bg-blue-600 dark:hover:text-white hover:scale-105 cursor-pointer"
+                        : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-[#192231] hover:bg-[#426b91] hover:text-white hover:border-[#426b91] dark:hover:bg-[#426b91] dark:hover:text-white hover:scale-105 cursor-pointer"
                     }`}
                   >
                     <ChevronLeft className="w-5 h-5" />
@@ -385,7 +387,7 @@ export function ProjectsWithFilter({
                     className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 shadow-sm ${
                       currentIndex >= maxIndex
                         ? "border-gray-200 dark:border-gray-800 text-gray-300 dark:text-gray-700 cursor-not-allowed bg-white dark:bg-gray-800"
-                        : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-blue-600 hover:text-white hover:border-blue-600 dark:hover:bg-blue-600 dark:hover:text-white hover:scale-105 cursor-pointer"
+                        : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-[#192231] hover:bg-[#426b91] hover:text-white hover:border-[#426b91] dark:hover:bg-[#426b91] dark:hover:text-white hover:scale-105 cursor-pointer"
                     }`}
                   >
                     <ChevronRight className="w-5 h-5" />

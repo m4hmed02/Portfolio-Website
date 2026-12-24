@@ -45,22 +45,22 @@ function CertImage({ src, alt }: { src: string; alt: string }) {
     <div className="w-full h-full relative">
       {/* Skeleton shimmer while loading */}
       {status === "loading" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-gray-800 dark:to-gray-900">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
-            <Loader2 className="w-6 h-6 text-indigo-500 dark:text-indigo-400 animate-spin" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-stone-100 via-blue-50 to-[#e8eef5] dark:from-[#202d3f] dark:to-[#111827]">
+          <div className="w-12 h-12 rounded-2xl bg-white/80 dark:bg-[#192231] flex items-center justify-center shadow-sm">
+            <Loader2 className="w-6 h-6 text-[#426b91] dark:text-[#9ab0c7] animate-spin" />
           </div>
           <div className="space-y-2 w-24">
-            <div className="h-2 bg-indigo-100 dark:bg-gray-700 rounded animate-pulse" />
-            <div className="h-2 bg-indigo-100 dark:bg-gray-700 rounded animate-pulse w-3/4 mx-auto" />
+            <div className="h-2 bg-blue-100 dark:bg-gray-700 rounded animate-pulse" />
+            <div className="h-2 bg-blue-100 dark:bg-gray-700 rounded animate-pulse w-3/4 mx-auto" />
           </div>
         </div>
       )}
 
       {/* Fallback on error */}
       {status === "error" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-gray-800 dark:to-gray-900">
-          <div className="w-14 h-14 rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
-            <Award className="w-7 h-7 text-indigo-500 dark:text-indigo-400" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-stone-100 via-blue-50 to-[#e8eef5] dark:from-[#202d3f] dark:to-[#111827]">
+          <div className="w-14 h-14 rounded-2xl bg-white/80 dark:bg-[#192231] flex items-center justify-center shadow-sm">
+            <Award className="w-7 h-7 text-[#426b91] dark:text-[#9ab0c7]" />
           </div>
           <span className="text-xs text-gray-400 dark:text-gray-500 font-medium">
             Preview unavailable
@@ -76,7 +76,7 @@ function CertImage({ src, alt }: { src: string; alt: string }) {
         sizes="(max-width: 768px) 100vw, 50vw"
         loading="lazy"
         referrerPolicy="no-referrer"
-        className={`w-full h-full object-cover transition-all duration-500 ${
+        className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.03] ${
           status === "loaded" ? "opacity-100 scale-100" : "opacity-0 scale-105"
         }`}
         onLoad={() => setStatus("loaded")}
@@ -137,7 +137,7 @@ function Lightbox({
         {hasPrev && (
           <button
             onClick={(e) => { e.stopPropagation(); onPrev(); }}
-            className="absolute left-3 md:left-6 z-20 p-3 rounded-full bg-white/10 hover:bg-indigo-600/80 border border-white/20 hover:border-indigo-500 text-white backdrop-blur-sm transition-all cursor-pointer"
+            className="absolute left-3 md:left-6 z-20 p-3 rounded-full bg-white/10 hover:bg-blue-600/80 border border-white/20 hover:border-blue-500 text-white backdrop-blur-sm transition-all cursor-pointer"
             aria-label="Previous certificate"
           >
             <ChevronLeft className="w-6 h-6" />
@@ -146,7 +146,7 @@ function Lightbox({
         {hasNext && (
           <button
             onClick={(e) => { e.stopPropagation(); onNext(); }}
-            className="absolute right-3 md:right-6 z-20 p-3 rounded-full bg-white/10 hover:bg-indigo-600/80 border border-white/20 hover:border-indigo-500 text-white backdrop-blur-sm transition-all cursor-pointer"
+            className="absolute right-3 md:right-6 z-20 p-3 rounded-full bg-white/10 hover:bg-blue-600/80 border border-white/20 hover:border-blue-500 text-white backdrop-blur-sm transition-all cursor-pointer"
             aria-label="Next certificate"
           >
             <ChevronRight className="w-6 h-6" />
@@ -166,15 +166,15 @@ function Lightbox({
           {/* Header */}
           <div className="flex items-start justify-between px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex-shrink-0">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center flex-shrink-0 border border-indigo-100 dark:border-indigo-800/50">
-                <BadgeCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+              <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0 border border-blue-100 dark:border-blue-800/50">
+                <BadgeCheck className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div className="min-w-0">
                 <h3 className="font-bold text-gray-900 dark:text-white text-base leading-tight truncate">
                   {cert.title}
                 </h3>
                 <div className="flex items-center gap-2 flex-wrap mt-0.5">
-                  <p className="text-sm text-indigo-600 dark:text-indigo-400 font-medium">
+                  <p className="text-sm text-blue-600 dark:text-blue-400 font-medium">
                     {cert.issuer}
                   </p>
                   {cert.date && (
@@ -238,34 +238,42 @@ function CertCard({
   const thumbnailUrl = getThumbnailUrl(cert.link, 700);
 
   return (
-    <div
-      className={`relative flex flex-col bg-white dark:bg-gray-800/60 backdrop-blur-sm rounded-3xl border overflow-hidden cursor-pointer transition-all duration-300 group h-full
+    <motion.div
+      whileHover={{ y: -5 }}
+      whileTap={{ scale: 0.99 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
+      className={`relative flex flex-col bg-white dark:bg-[#192231] rounded-3xl border overflow-hidden cursor-pointer transition-all duration-300 group h-full shadow-sm
         ${
           isActive
-            ? "border-indigo-300 dark:border-indigo-600/50 shadow-xl shadow-indigo-100/60 dark:shadow-indigo-900/20"
-            : "border-gray-100 dark:border-gray-700/50 hover:border-indigo-200 dark:hover:border-indigo-700/50 hover:shadow-lg hover:shadow-indigo-50 dark:hover:shadow-none"
+            ? "border-[#9ab0c7] dark:border-[#426b91] shadow-xl shadow-slate-200/70 dark:shadow-black/20"
+            : "border-stone-200 dark:border-gray-700 hover:border-[#9ab0c7] dark:hover:border-[#426b91] hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/20"
         }`}
       onClick={onView}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => e.key === "Enter" && onView()}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onView();
+        }
+      }}
       aria-label={`View ${cert.title} certificate`}
     >
       {/* Thumbnail */}
-      <div className="relative w-full aspect-[4/3] bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-gray-800 dark:to-gray-900 overflow-hidden flex-shrink-0">
+      <div className="relative w-full aspect-[4/3] bg-gradient-to-br from-stone-100 via-blue-50 to-[#e8eef5] dark:from-[#202d3f] dark:via-[#192231] dark:to-[#111827] overflow-hidden flex-shrink-0">
         {thumbnailUrl ? (
           <CertImage src={thumbnailUrl} alt={`${cert.title} certificate`} />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center gap-3">
-            <div className="w-16 h-16 rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
-              <Award className="w-8 h-8 text-indigo-500 dark:text-indigo-400" />
+            <div className="w-16 h-16 rounded-2xl bg-white/80 dark:bg-[#192231] flex items-center justify-center shadow-sm">
+              <Award className="w-8 h-8 text-[#426b91] dark:text-[#9ab0c7]" />
             </div>
           </div>
         )}
 
         {/* Featured badge */}
         {cert.featured && (
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-amber-400/95 text-white rounded-full shadow-sm">
+          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-[#355875]/95 text-white rounded-full shadow-sm backdrop-blur-sm">
             <BadgeCheck className="w-3 h-3" />
             Featured
           </span>
@@ -273,29 +281,41 @@ function CertCard({
 
         {/* Hover zoom overlay */}
         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-all duration-300 flex items-center justify-center pointer-events-none">
-          <div className="opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100 bg-white/90 dark:bg-gray-900/90 rounded-2xl p-3 shadow-lg border border-indigo-100 dark:border-indigo-900/50">
-            <ZoomIn className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+          <div className="opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100 bg-white/95 dark:bg-[#192231]/95 rounded-2xl p-3 shadow-lg border border-stone-200 dark:border-gray-700">
+            <ZoomIn className="w-5 h-5 text-[#426b91] dark:text-[#9ab0c7]" />
           </div>
         </div>
       </div>
 
       {/* Card body */}
-      <div className="flex flex-col flex-1 p-5">
+      <div className="flex flex-col flex-1 p-5 sm:p-6">
         {/* Title */}
-        <h3 className="text-sm font-bold text-gray-900 dark:text-white leading-snug line-clamp-2 mb-2">
+        <h3
+          className="text-base font-bold text-gray-900 dark:text-white leading-snug line-clamp-2 mb-4"
+          style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+        >
           {cert.title}
         </h3>
 
-        {/* Issuer pill */}
-        <span className="self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800/50 mb-3">
-          <BadgeCheck className="w-3 h-3 flex-shrink-0" />
-          {cert.issuer}
-        </span>
+        {/* Issuer */}
+        <div className="flex items-start gap-3 mb-4 min-w-0">
+          <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-[#202d3f] border border-blue-100 dark:border-gray-700 flex items-center justify-center flex-shrink-0">
+            <BadgeCheck className="w-4 h-4 text-[#426b91] dark:text-[#9ab0c7]" />
+          </div>
+          <div className="min-w-0">
+            <span className="block text-[10px] uppercase tracking-wider font-bold text-gray-400 dark:text-gray-500 mb-0.5">
+              Issued by
+            </span>
+            <span className="block text-sm font-medium leading-snug text-gray-700 dark:text-gray-300 line-clamp-2">
+              {cert.issuer}
+            </span>
+          </div>
+        </div>
 
         {/* Date */}
         {cert.date && (
-          <div className="flex items-center gap-1.5 text-[11px] text-gray-400 dark:text-gray-500 mb-4">
-            <Calendar className="w-3 h-3 flex-shrink-0" />
+          <div className="self-start flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400 mb-4 px-2.5 py-1.5 rounded-lg bg-stone-50 dark:bg-[#202d3f] border border-stone-200 dark:border-gray-700">
+            <Calendar className="w-3.5 h-3.5 flex-shrink-0 text-[#426b91] dark:text-[#9ab0c7]" />
             <span>{cert.date}</span>
           </div>
         )}
@@ -309,21 +329,21 @@ function CertCard({
             e.stopPropagation();
             onView();
           }}
-          className="mt-3 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-indigo-100 dark:border-indigo-800/50 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 text-xs font-semibold hover:bg-indigo-600 hover:text-white hover:border-indigo-600 dark:hover:bg-indigo-600 dark:hover:text-white dark:hover:border-indigo-600 transition-all duration-200 cursor-pointer"
+          className="mt-3 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#426b91] hover:bg-[#355875] text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#426b91]"
         >
           <ZoomIn className="w-3.5 h-3.5" />
           View Certificate
         </button>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 /* ─── Skeleton loader cards ───────────────────────────────── */
 function SkeletonCard() {
   return (
-    <div className="flex flex-col bg-white dark:bg-gray-800/60 rounded-3xl border border-gray-100 dark:border-gray-700/50 overflow-hidden">
-      <div className="w-full aspect-[4/3] bg-gradient-to-br from-indigo-50/60 to-purple-50/60 dark:from-gray-800 dark:to-gray-900 animate-pulse" />
+    <div className="flex flex-col bg-white dark:bg-[#192231] rounded-3xl border border-stone-200 dark:border-gray-700 overflow-hidden">
+      <div className="w-full aspect-[4/3] bg-gradient-to-br from-stone-100 via-blue-50 to-[#e8eef5] dark:from-[#202d3f] dark:to-[#111827] animate-pulse" />
       <div className="p-5 space-y-2.5">
         <div className="h-3.5 bg-gray-100 dark:bg-gray-700 rounded-lg animate-pulse" />
         <div className="h-3.5 bg-gray-100 dark:bg-gray-700 rounded-lg w-2/3 animate-pulse" />
@@ -438,13 +458,9 @@ export function Certifications() {
     <>
       <section
         id="certifications"
-        className="py-24 bg-gray-50 dark:bg-gray-900/50 transition-colors duration-300 relative overflow-hidden"
+        className="py-24 bg-stone-50 dark:bg-[#111827] transition-colors duration-300"
       >
-        {/* Background glows — match testimonials section */}
-        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="container mx-auto px-6 relative z-10 max-w-7xl">
+        <div className="container mx-auto px-6 max-w-7xl">
           {/* Heading */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -455,13 +471,13 @@ export function Certifications() {
           >
             <h2
               className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight"
-              style={{ fontFamily: "var(--font-playfair), serif" }}
+              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
             >
               Certifications
             </h2>
             <p
               className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
-              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               Professional credentials and courses I&apos;ve completed to expand
               my skill set.
@@ -480,8 +496,8 @@ export function Certifications() {
           {/* Empty state */}
           {!loading && certifications.length === 0 && (
             <div className="text-center text-gray-500 dark:text-gray-400 py-16 flex flex-col items-center gap-3">
-              <div className="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/40 flex items-center justify-center">
-                <Award className="w-8 h-8 text-indigo-400 dark:text-indigo-500" />
+              <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-[#192231] border border-blue-100 dark:border-gray-700 flex items-center justify-center">
+                <Award className="w-8 h-8 text-[#426b91] dark:text-[#9ab0c7]" />
               </div>
               <p className="font-medium">No certifications added yet.</p>
               <p className="text-sm text-gray-400">Check back soon!</p>
@@ -534,7 +550,7 @@ export function Certifications() {
               {/* Bottom row — dots centered, arrows right, mt-10 gap from cards */}
               <div className="flex items-center justify-between mt-10">
                 {/* Left spacer so dots sit truly centered */}
-                <div className="w-24 flex-shrink-0" />
+                <div className="w-8 flex-shrink-0 sm:w-24" />
 
                 {/* Dot indicators */}
                 <div className="flex items-center gap-2">
@@ -547,8 +563,8 @@ export function Certifications() {
                         className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer
                           ${
                             i === currentIndex
-                              ? "bg-indigo-600 dark:bg-indigo-400 w-8"
-                              : "w-2.5 bg-gray-300 dark:bg-gray-700 hover:bg-gray-400 dark:hover:bg-gray-600"
+                              ? "bg-[#426b91] dark:bg-[#9ab0c7] w-8"
+                              : "w-2.5 bg-gray-300 dark:bg-gray-700 hover:bg-[#9ab0c7] dark:hover:bg-[#426b91]"
                           }`}
                       />
                     ))}
@@ -563,8 +579,8 @@ export function Certifications() {
                     className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 shadow-sm
                       ${
                         currentIndex === 0
-                          ? "border-gray-200 dark:border-gray-800 text-gray-300 dark:text-gray-700 cursor-not-allowed bg-white dark:bg-gray-800"
-                          : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 dark:hover:bg-indigo-600 dark:hover:text-white hover:scale-105 cursor-pointer"
+                          ? "border-gray-200 dark:border-gray-800 text-gray-300 dark:text-gray-700 cursor-not-allowed bg-white dark:bg-[#192231]"
+                          : "border-stone-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-[#192231] hover:bg-[#426b91] hover:text-white hover:border-[#426b91] dark:hover:bg-[#426b91] dark:hover:text-white hover:scale-105 cursor-pointer"
                       }`}
                   >
                     <ChevronLeft className="w-5 h-5" />
@@ -576,8 +592,8 @@ export function Certifications() {
                     className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 shadow-sm
                       ${
                         currentIndex >= maxIndex
-                          ? "border-gray-200 dark:border-gray-800 text-gray-300 dark:text-gray-700 cursor-not-allowed bg-white dark:bg-gray-800"
-                          : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 dark:hover:bg-indigo-600 dark:hover:text-white hover:scale-105 cursor-pointer"
+                          ? "border-gray-200 dark:border-gray-800 text-gray-300 dark:text-gray-700 cursor-not-allowed bg-white dark:bg-[#192231]"
+                          : "border-stone-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-[#192231] hover:bg-[#426b91] hover:text-white hover:border-[#426b91] dark:hover:bg-[#426b91] dark:hover:text-white hover:scale-105 cursor-pointer"
                       }`}
                   >
                     <ChevronRight className="w-5 h-5" />

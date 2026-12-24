@@ -2,10 +2,11 @@
 
 import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
-import { Star, Quote, ChevronLeft, ChevronRight, MessageSquareQuote, Send, Loader2 } from "lucide-react";
+import { Star, Quote, ChevronLeft, ChevronRight, Send, Loader2 } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
 import type { TestimonialData } from "@/lib/portfolio-data";
+import { ExpandableText } from "./ExpandableText";
 
 interface Testimonial {
   _id?: string;
@@ -58,6 +59,12 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
   },
 ];
 
+const testimonialSlideVariants = {
+  enter: (direction: number) => ({ opacity: 0, x: direction > 0 ? 28 : -28 }),
+  center: { opacity: 1, x: 0 },
+  exit: (direction: number) => ({ opacity: 0, x: direction > 0 ? -28 : 28 }),
+};
+
 export function Testimonials({
   initialTestimonials = [],
 }: {
@@ -67,6 +74,7 @@ export function Testimonials({
     initialTestimonials.length > 0 ? initialTestimonials : DEFAULT_TESTIMONIALS
   );
   const [activeIndex, setActiveIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState(1);
   const [isAutoplay, setIsAutoplay] = useState(true);
 
   // Form State
@@ -128,10 +136,12 @@ export function Testimonials({
   const list = testimonials.length > 0 ? testimonials : DEFAULT_TESTIMONIALS;
 
   const nextTestimonial = useCallback(() => {
+    setSlideDirection(1);
     setActiveIndex((prev) => (prev + 1) % list.length);
   }, [list.length]);
 
   const prevTestimonial = useCallback(() => {
+    setSlideDirection(-1);
     setActiveIndex((prev) => (prev - 1 + list.length) % list.length);
   }, [list.length]);
 
@@ -141,16 +151,12 @@ export function Testimonials({
       nextTestimonial();
     }, 5000);
     return () => clearInterval(timer);
-  }, [isAutoplay, list.length, nextTestimonial]);
+  }, [activeIndex, isAutoplay, list.length, nextTestimonial]);
 
   const current = list[activeIndex] || list[0];
 
   return (
-    <section id="testimonials" className="py-24 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900/50 dark:to-gray-900 transition-colors duration-300 relative overflow-hidden">
-      {/* Subtle Background Glows */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
-
+    <section id="testimonials" className="py-20 md:py-24 bg-stone-50 dark:bg-[#111827] transition-colors duration-300">
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -161,26 +167,22 @@ export function Testimonials({
         >
           {/* Header */}
           <div className="text-center mb-10">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50 mb-4">
-              <MessageSquareQuote className="w-3.5 h-3.5" />
-              Client Feedback
-            </span>
             <h2
               className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight"
-              style={{ fontFamily: "var(--font-playfair), serif" }}
+              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
             >
               Testimonials
             </h2>
             <p
               className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
-              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               What clients and project partners say about working with me.
             </p>
             <div className="mt-8">
               <button
                 onClick={() => setIsFormOpen(!isFormOpen)}
-                className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-lg hover:shadow-indigo-500/25 shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#426b91] hover:bg-[#355875] text-white px-6 py-2.5 rounded-xl font-medium transition-colors duration-200 shrink-0 cursor-pointer"
               >
                 {isFormOpen ? "Cancel Review" : "Leave a Review"}
               </button>
@@ -195,7 +197,7 @@ export function Testimonials({
                 exit={{ height: 0, opacity: 0 }}
                 className="overflow-hidden mb-16"
               >
-                <div className="bg-white dark:bg-gray-800/80 p-8 rounded-3xl border border-gray-100 dark:border-gray-700/60 shadow-xl max-w-2xl mx-auto backdrop-blur-xl">
+                <div className="bg-stone-50 dark:bg-[#192231] p-8 rounded-2xl border border-stone-200 dark:border-gray-700 max-w-2xl mx-auto">
                   <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">Share Your Experience</h3>
                   <form onSubmit={handleSubmitReview} className="space-y-6 text-left">
                     <div>
@@ -230,7 +232,7 @@ export function Testimonials({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="John Doe"
-                        className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#111827] border border-stone-300 dark:border-gray-700 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-colors dark:text-white"
                         required
                       />
                     </div>
@@ -243,7 +245,7 @@ export function Testimonials({
                         onChange={(e) => setComment(e.target.value)}
                         placeholder="Your thoughts..."
                         rows={4}
-                        className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all resize-none dark:text-white"
+                        className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#111827] border border-stone-300 dark:border-gray-700 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-colors resize-none dark:text-white"
                         required
                       />
                     </div>
@@ -252,7 +254,7 @@ export function Testimonials({
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-xl font-medium transition-all shadow-md disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                        className="flex items-center gap-2 bg-[#426b91] hover:bg-[#355875] text-white px-8 py-3 rounded-xl font-medium transition-colors duration-200 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                       >
                         {submitting ? (
                           <>
@@ -279,83 +281,95 @@ export function Testimonials({
             onMouseEnter={() => setIsAutoplay(false)}
             onMouseLeave={() => setIsAutoplay(true)}
           >
-            <div className="min-h-[320px] flex items-center justify-center">
-              <AnimatePresence mode="wait">
+            <div className="min-h-[520px] sm:min-h-[420px] flex items-center justify-center">
+              <AnimatePresence mode="wait" initial={false} custom={slideDirection}>
                 <motion.div
                   key={activeIndex}
-                  initial={{ opacity: 0, y: 20, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -20, scale: 0.98 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                  className="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl p-8 md:p-12 rounded-3xl border border-gray-100 dark:border-gray-700/60 shadow-2xl shadow-gray-200/50 dark:shadow-none relative"
+                  custom={slideDirection}
+                  variants={testimonialSlideVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: 0.28, ease: "easeOut" }}
+                  className="w-full min-h-[520px] sm:min-h-[420px] flex flex-col overflow-hidden bg-white dark:bg-[#192231] p-6 sm:p-8 md:p-12 rounded-3xl border border-stone-200 dark:border-gray-700 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.28)] relative"
                 >
-                  <Quote className="w-12 h-12 text-indigo-500/20 dark:text-indigo-400/20 absolute top-8 right-8" />
+                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#426b91] via-blue-400 to-[#9ab0c7]" />
+                <div className="absolute top-6 right-6 md:top-8 md:right-8 w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center">
+                  <Quote aria-hidden="true" className="w-6 h-6 md:w-7 md:h-7 text-[#426b91] dark:text-[#9ab0c7]" />
+                </div>
 
-                  {/* Rating */}
-                  <div className="flex gap-1 mb-6">
-                    {[...Array(5)].map((_, i) => (
+                {/* Rating */}
+                <div className="flex items-center gap-1 mb-6" role="img" aria-label={`${current.rating} out of 5 stars`}>
+                  {[...Array(5)].map((_, i) => (
+                    <span key={i} className="inline-flex">
                       <Star
-                        key={i}
+                        aria-hidden="true"
                         className={`w-5 h-5 ${
                           i < current.rating
                             ? "fill-amber-400 text-amber-400"
-                            : "fill-gray-200 text-gray-200 dark:fill-gray-700 dark:text-gray-700"
+                            : "fill-stone-200 text-stone-300 dark:fill-gray-700 dark:text-gray-600"
                         }`}
                       />
-                    ))}
-                  </div>
-
-                  {/* Review text */}
-                  <p
-                    className="text-lg md:text-xl text-gray-700 dark:text-gray-200 mb-8 leading-relaxed italic"
-                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
-                  >
-                    &quot;{current.review}&quot;
-                  </p>
-
-                  {/* Project & Platform Tags */}
-                  <div className="flex flex-wrap gap-2 mb-8">
-                    <span className="text-xs font-semibold px-3 py-1 bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 rounded-full border border-indigo-100 dark:border-indigo-800/40">
-                      {current.projectName}
                     </span>
-                    <span className="text-xs font-semibold px-3 py-1 bg-purple-50 dark:bg-purple-900/40 text-purple-600 dark:text-purple-300 rounded-full border border-purple-100 dark:border-purple-800/40">
-                      {current.platform}
-                    </span>
-                  </div>
+                  ))}
+                  <span className="ml-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
+                    {current.rating.toFixed(1)}
+                  </span>
+                </div>
 
-                  {/* Author info */}
-                  <div className="flex items-center gap-4 border-t border-gray-100 dark:border-gray-700/60 pt-6">
-                    {current.clientAvatarUrl ? (
-                      <Image
-                        src={current.clientAvatarUrl}
-                        alt={current.clientName}
-                        width={56}
-                        height={56}
-                        sizes="56px"
-                        loading="lazy"
-                        unoptimized
-                        className="w-14 h-14 rounded-full object-cover border-2 border-indigo-500/30 shadow-md"
-                      />
-                    ) : (
-                      <div className="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-md">
-                        {current.clientName.charAt(0).toUpperCase()}
-                      </div>
-                    )}
-                    <div>
-                      <h3
-                        className="font-bold text-lg text-gray-900 dark:text-white"
-                        style={{ fontFamily: "var(--font-inter), sans-serif" }}
-                      >
-                        {current.clientName}
-                      </h3>
-                      <p
-                        className="text-gray-500 dark:text-gray-400 text-sm"
-                        style={{ fontFamily: "var(--font-inter), sans-serif" }}
-                      >
-                        {current.clientRole}
-                      </p>
+                {/* Review text */}
+                <ExpandableText
+                  text={current.review}
+                  lines={5}
+                  containerClassName="flex-1 mb-8"
+                  expandedClassName="max-h-44 overflow-y-auto"
+                  className="text-lg md:text-xl text-gray-800 dark:text-gray-100 leading-relaxed font-medium"
+                  style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+                />
+
+                {/* Project & Platform Tags */}
+                <div className="flex flex-wrap gap-2 mb-8">
+                  <span className="text-xs font-semibold px-3 py-1.5 bg-blue-50 dark:bg-blue-950/40 text-[#355875] dark:text-blue-200 rounded-full border border-blue-100 dark:border-blue-900">
+                    {current.projectName}
+                  </span>
+                  <span className="text-xs font-semibold px-3 py-1.5 bg-stone-100 dark:bg-[#202d3f] text-gray-700 dark:text-gray-300 rounded-full border border-stone-200 dark:border-gray-700">
+                    {current.platform}
+                  </span>
+                </div>
+
+                {/* Author info */}
+                <div className="flex items-center gap-4 border-t border-stone-200 dark:border-gray-700 pt-5">
+                  {current.clientAvatarUrl ? (
+                    <Image
+                      src={current.clientAvatarUrl}
+                      alt={current.clientName}
+                      width={56}
+                      height={56}
+                      sizes="56px"
+                      loading="lazy"
+                      unoptimized
+                      className="w-14 h-14 rounded-full object-cover ring-2 ring-blue-100 dark:ring-blue-900"
+                    />
+                  ) : (
+                    <div className="w-14 h-14 rounded-full bg-blue-800 flex items-center justify-center text-white font-bold text-xl">
+                      {current.clientName.charAt(0).toUpperCase()}
                     </div>
+                  )}
+                  <div>
+                    <h3
+                      className="font-bold text-lg text-gray-900 dark:text-white"
+                      style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+                    >
+                      {current.clientName}
+                    </h3>
+                    <p
+                      className="text-gray-500 dark:text-gray-400 text-sm"
+                      style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+                    >
+                      {current.clientRole}
+                    </p>
                   </div>
+                </div>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -366,11 +380,14 @@ export function Testimonials({
                 {list.map((_, index) => (
                   <button
                     key={index}
-                    onClick={() => setActiveIndex(index)}
+                    onClick={() => {
+                      setSlideDirection(index >= activeIndex ? 1 : -1);
+                      setActiveIndex(index);
+                    }}
                     className={`h-2.5 rounded-full transition-all duration-300 ${
                       index === activeIndex
-                        ? "bg-indigo-600 dark:bg-indigo-400 w-8"
-                        : "bg-gray-300 dark:bg-gray-700 hover:bg-gray-400 dark:hover:bg-gray-600 w-2.5"
+                        ? "bg-[#426b91] dark:bg-[#9ab0c7] w-8"
+                        : "bg-gray-300 dark:bg-gray-700 hover:bg-[#9ab0c7] dark:hover:bg-[#426b91] w-2.5"
                     }`}
                     aria-label={`Go to testimonial ${index + 1}`}
                   />
@@ -380,14 +397,14 @@ export function Testimonials({
               <div className="flex gap-3">
                 <button
                   onClick={prevTestimonial}
-                  className="w-11 h-11 rounded-full bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 flex items-center justify-center hover:bg-indigo-600 hover:text-white hover:border-indigo-600 dark:hover:bg-indigo-600 dark:hover:text-white transition-all duration-300 shadow-md hover:scale-105 cursor-pointer"
+                  className="w-11 h-11 rounded-full bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 flex items-center justify-center hover:bg-[#426b91] hover:text-white hover:border-[#426b91] dark:hover:bg-[#426b91] dark:hover:text-white transition-all duration-300 shadow-md hover:scale-105 cursor-pointer"
                   aria-label="Previous testimonial"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
                 <button
                   onClick={nextTestimonial}
-                  className="w-11 h-11 rounded-full bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 flex items-center justify-center hover:bg-indigo-600 hover:text-white hover:border-indigo-600 dark:hover:bg-indigo-600 dark:hover:text-white transition-all duration-300 shadow-md hover:scale-105 cursor-pointer"
+                  className="w-11 h-11 rounded-full bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 flex items-center justify-center hover:bg-[#426b91] hover:text-white hover:border-[#426b91] dark:hover:bg-[#426b91] dark:hover:text-white transition-all duration-300 shadow-md hover:scale-105 cursor-pointer"
                   aria-label="Next testimonial"
                 >
                   <ChevronRight className="w-5 h-5" />

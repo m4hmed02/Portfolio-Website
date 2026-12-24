@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
   FolderGit2, Cpu, LogOut, ExternalLink, CheckCircle2, AlertCircle,
-  Inbox, MessageSquareQuote, UserCog, GitBranch,
+  Inbox, MessageSquareQuote, UserCog, GitBranch, Moon, Sun,
 } from "lucide-react";
+import { useTheme } from "../components/ThemeContext";
 import ProjectsTab from "./components/ProjectsTab";
 import SkillsTab from "./components/SkillsTab";
 import TestimonialsTab from "./components/TestimonialsTab";
@@ -18,6 +19,7 @@ import { ProjectItem, SkillItem, MessageItem, TestimonialItem, AlertState, Certi
 
 export default function AdminDashboardPage() {
   const router = useRouter();
+  const { theme, toggleTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<
     "projects" | "skills" | "testimonials" | "certifications" | "messages" | "journey" | "profile"
   >("projects");
@@ -77,14 +79,16 @@ export default function AdminDashboardPage() {
     router.push("/admin/login");
   };
 
-  const tabActive = "border-indigo-600 text-indigo-600 font-semibold";
-  const tabInactive = "border-transparent text-gray-500 hover:text-gray-800";
+  const tabActive =
+    "bg-blue-50 text-[#355875] font-semibold shadow-sm dark:bg-[#202d3f] dark:text-[#d4dfeb]";
+  const tabInactive =
+    "text-gray-500 hover:bg-stone-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-[#202d3f] dark:hover:text-white";
 
   if (authChecking) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center text-gray-800">
+      <div className="admin-shell flex min-h-screen items-center justify-center bg-stone-50 text-gray-800 dark:bg-[#111827] dark:text-gray-200">
         <div className="flex items-center gap-3">
-          <div className="w-6 h-6 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#426b91] border-t-transparent" />
           <span className="font-medium text-sm">Verifying admin session...</span>
         </div>
       </div>
@@ -92,25 +96,39 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-800 pb-16">
+    <div className="admin-shell min-h-screen bg-stone-50 pb-16 text-gray-800 dark:bg-[#111827] dark:text-gray-200">
       {/* Header */}
-      <header className="bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm sticky top-0 z-50">
+      <header className="sticky top-0 z-50 border-b border-stone-200 bg-white/90 shadow-sm backdrop-blur-lg dark:border-gray-700 dark:bg-[#192231]/90">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Image src="/logo_light_theme.png" alt="Logo" width={45} height={45} priority className="object-contain" />
-            <span style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600 }} className="text-lg sm:text-xl tracking-tight">
-              <span className="text-gray-900">ahmed</span>
-              <span className="bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent">decodes</span>
-            </span>
+          <div className="flex min-w-0 items-center">
+            <Image
+              src={theme === "dark" ? "/brand-logo-dark.svg" : "/brand-logo-light.svg"}
+              alt="ahmeddecodes logo"
+              width={180}
+              height={31}
+              sizes="180px"
+              className="h-auto w-32 flex-none object-contain sm:w-[180px]"
+            />
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-none items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 bg-white text-gray-600 transition-colors hover:bg-stone-100 dark:border-gray-700 dark:bg-[#202d3f] dark:text-gray-300 dark:hover:bg-[#29394e]"
+            >
+              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
             <a href="/" target="_blank" rel="noreferrer"
-              className="text-xs font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 hover:border-gray-300 text-gray-600 hover:text-gray-900 bg-white transition-all shadow-sm">
-              View Site <ExternalLink className="w-3.5 h-3.5" />
+              aria-label="View portfolio site"
+              className="text-xs font-medium flex items-center justify-center gap-1.5 px-2.5 py-2 sm:px-3 sm:py-1.5 rounded-lg border border-stone-200 hover:border-[#9ab0c7] text-gray-600 hover:text-gray-900 bg-white dark:border-gray-700 dark:bg-[#192231] dark:text-gray-300 dark:hover:text-white transition-all shadow-sm">
+              <span className="hidden sm:inline">View Site</span>
+              <ExternalLink className="w-3.5 h-3.5" />
             </a>
-            <button onClick={handleLogout}
-              className="text-xs font-medium text-red-600 hover:text-red-700 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 transition-all cursor-pointer">
-              <LogOut className="w-3.5 h-3.5" /> Logout
+            <button onClick={handleLogout} aria-label="Logout"
+              className="text-xs font-medium text-red-600 hover:text-red-700 flex items-center justify-center gap-1.5 px-2.5 py-2 sm:px-3 sm:py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 dark:bg-red-950/30 dark:border-red-900/60 dark:text-red-300 dark:hover:bg-red-950/50 transition-all cursor-pointer">
+              <LogOut className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Logout</span>
             </button>
           </div>
         </div>
@@ -121,8 +139,8 @@ export default function AdminDashboardPage() {
         {alert && (
           <div className={`mb-6 p-4 rounded-xl flex items-center gap-3 text-sm font-medium ${
             alert.type === "success"
-              ? "bg-emerald-50 border border-emerald-200 text-emerald-700"
-              : "bg-red-50 border border-red-200 text-red-700"
+            ? "bg-emerald-50 border border-emerald-200 text-emerald-700 dark:bg-emerald-950/30 dark:border-emerald-900/60 dark:text-emerald-300"
+            : "bg-red-50 border border-red-200 text-red-700 dark:bg-red-950/30 dark:border-red-900/60 dark:text-red-300"
           }`}>
             {alert.type === "success"
               ? <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
@@ -133,7 +151,7 @@ export default function AdminDashboardPage() {
         )}
 
         {/* Tabs navigation */}
-        <div className="flex border-b border-gray-200 mb-8 gap-1 overflow-x-auto">
+        <nav aria-label="Admin sections" className="mb-8 flex gap-1 overflow-x-auto rounded-2xl border border-stone-200 bg-white p-2 shadow-sm dark:border-gray-700 dark:bg-[#192231]">
           {(
             [
               { key: "projects",     icon: <FolderGit2 className="w-4 h-4" />,       label: `Projects (${projects.length})` },
@@ -145,19 +163,19 @@ export default function AdminDashboardPage() {
               { key: "profile",      icon: <UserCog className="w-4 h-4" />,           label: "Profile Settings" },
             ] as const
           ).map((tab) => (
-            <button key={tab.key} onClick={() => setActiveTab(tab.key)}
-              className={`pb-4 px-3 font-medium text-sm flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer border-b-2 ${
+          <button key={tab.key} aria-pressed={activeTab === tab.key} onClick={() => setActiveTab(tab.key)}
+            className={`rounded-xl px-3 py-2.5 font-medium text-sm flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer ${
                 activeTab === tab.key ? tabActive : tabInactive
               }`}>
               {tab.icon} {tab.label}
               {tab.key === "messages" && messages.filter((m) => !m.read).length > 0 && (
-                <span className="bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">
+                <span className="bg-[#426b91] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">
                   {messages.filter((m) => !m.read).length}
                 </span>
               )}
             </button>
           ))}
-        </div>
+        </nav>
 
         {/* Tab content */}
         {activeTab === "projects" && (

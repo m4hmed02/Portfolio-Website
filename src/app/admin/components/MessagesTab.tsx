@@ -97,6 +97,11 @@ export default function MessagesTab({
                     <a href={`mailto:${msg.email}`} className="text-xs text-indigo-600 hover:text-indigo-500 block mb-3 font-medium">
                       {msg.email}
                     </a>
+                    {msg.reason && (
+                      <p className={`text-xs ${textMuted} mb-2`}>
+                        <span className="font-medium">Reason:</span> {msg.reason}
+                      </p>
+                    )}
                     <p className={`text-sm whitespace-pre-wrap leading-relaxed ${textPrimary}`}>{msg.message}</p>
                   </div>
                 </div>

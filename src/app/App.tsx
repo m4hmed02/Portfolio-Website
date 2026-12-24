@@ -8,7 +8,6 @@ import { SkillsSection } from "./components/Skills";
 import { Statistics } from "./components/Statistics";
 import { Services } from "./components/Services";
 import { ProjectsWithFilter } from "./components/ProjectsWithFilter";
-import { CodeShowcase } from "./components/CodeShowcase";
 import { Timeline } from "./components/Timeline";
 import { Certifications } from "./components/Certifications";
 import { Testimonials } from "./components/Testimonials";
@@ -28,7 +27,6 @@ export default function App() {
         <Statistics />
         <Services />
         <ProjectsWithFilter />
-        <CodeShowcase />
         <Timeline />
         <Certifications />
         <Contact />

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Briefcase, GraduationCap, Award } from "lucide-react";
+import { ExpandableText } from "./ExpandableText";
 
 type JourneyType = "education" | "experience" | "achievement";
 
@@ -59,7 +60,7 @@ export function Timeline() {
   }, []);
 
   return (
-    <section id="timeline" className="py-20 bg-gradient-to-br from-slate-50 via-white to-blue-50 dark:from-gray-800 dark:via-gray-900 dark:to-gray-800">
+    <section id="timeline" className="py-20 bg-stone-50 dark:bg-[#111827]">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -68,10 +69,10 @@ export function Timeline() {
           transition={{ duration: 0.6 }}
           className="max-w-4xl mx-auto"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white" style={{ fontFamily: "var(--font-playfair), serif" }}>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
             My Journey
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 text-center mb-16" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
+          <p className="text-lg text-gray-600 dark:text-gray-400 text-center mb-16" style={{ fontFamily: "var(--font-manrope), sans-serif" }}>
             Experience, education, and key milestones
           </p>
 
@@ -103,28 +104,25 @@ export function Timeline() {
                     {/* Content card */}
                     <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
                       <div className="flex flex-wrap items-center gap-2 mb-3">
-                        <span className="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-xs font-semibold" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
+                        <span className="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-xs font-semibold" style={{ fontFamily: "var(--font-manrope), sans-serif" }}>
                           {item.period}
                         </span>
-                        <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
-                          item.type === "education"
-                            ? "bg-blue-50 text-blue-600"
-                            : item.type === "experience"
-                            ? "bg-purple-50 text-purple-600"
-                            : "bg-amber-50 text-amber-600"
-                        }`}>
+                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
                           {item.type}
                         </span>
                       </div>
-                      <h3 className="text-xl font-bold mb-1 dark:text-white" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
+                      <h3 className="text-xl font-bold mb-1 dark:text-white" style={{ fontFamily: "var(--font-manrope), sans-serif" }}>
                         {item.title}
                       </h3>
-                      <p className="text-gray-600 dark:text-gray-400 font-medium mb-3" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
+                      <p className="text-gray-600 dark:text-gray-400 font-medium mb-3" style={{ fontFamily: "var(--font-manrope), sans-serif" }}>
                         {item.organization}
                       </p>
-                      <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
-                        {item.description}
-                      </p>
+                      <ExpandableText
+                        text={item.description}
+                        lines={4}
+                        className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed"
+                        style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+                      />
                     </div>
                   </motion.div>
                 );

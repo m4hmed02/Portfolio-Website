@@ -27,6 +27,7 @@ export interface MessageItem {
   _id: string;
   name: string;
   email: string;
+  reason?: string;
   message: string;
   read: boolean;
   createdAt: string;

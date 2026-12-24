@@ -1,13 +1,14 @@
 "use client";
 
-import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
-import { useTheme } from "./ThemeContext";
+import EmailIcon from "@mui/icons-material/Email";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { getPublicProfile } from "@/lib/profile-client";
 
 export function Footer() {
-  const { theme } = useTheme();
   const [profile, setProfile] = useState({
     email: "2704muhammadahmed@gmail.com",
     whatsapp: "923115168949",
@@ -28,50 +29,42 @@ export function Footer() {
     : `https://wa.me/${profile.whatsapp?.replace(/\+/g, "").replace(/\s+/g, "")}`;
 
   return (
-    <footer className="bg-gray-900 dark:bg-black text-white py-12">
+    <footer className="bg-[#17202d] dark:bg-[#0d1420] text-white py-12">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="text-center md:text-left flex flex-col items-center md:items-start gap-3">
               <a className="flex items-center" aria-label="Home">
                 <Image
-                  src={"/logo_dark_theme.png"}
-                  alt="ahmeddecodes logo"
-                  width={50}
-                  height={50}
-                  sizes="50px"
-                  className={`object-contain`}
+                  src="/brand-logo-dark.svg"
+                  alt=""
+                  width={180}
+                  height={31}
+                  sizes="180px"
+                  className="object-contain"
                 />
-                <span
-                  style={{
-                    fontFamily: "var(--font-inter), sans-serif",
-                    fontWeight: 600,
-                    display: "inline-block",
-                  }}
-                  className="text-lg sm:text-xl tracking-tight"
-                >
-                  <span className="text-white">ahmed</span>
-                  <span className="bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent">
-                    decodes
-                  </span>
-                </span>
               </a>
               <div>
-                <h3 className="text-2xl font-bold mb-1" style={{ fontFamily: "var(--font-playfair), serif" }}>
+                <h3 className="text-2xl font-bold mb-1" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
                   Muhammad Ahmed
                 </h3>
-                <p className="text-gray-400 text-sm">Full-Stack Android & MERN Developer</p>
+                <p
+                  className="text-[#9ab0c7] text-sm font-medium"
+                  style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+                >
+                  Turning Business Challenges into Digital Solutions
+                </p>
               </div>
             </div>
 
-            <div className="flex gap-6">
+            <div className="flex flex-wrap justify-center gap-3">
               {profile.email && (
                 <a
                   href={`mailto:${profile.email}`}
-                  className="w-10 h-10 bg-gray-800 dark:bg-gray-900 rounded-full flex items-center justify-center hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
-                  aria-label="Email"
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border border-gray-700 bg-[#1e2938] text-gray-300 transition-colors hover:border-[#9ab0c7] hover:text-[#9ab0c7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
+                  aria-label="Send Email"
                 >
-                  <Mail className="w-5 h-5" />
+                  <EmailIcon aria-hidden="true" className="h-6 w-6" />
                 </a>
               )}
               {profile.whatsapp && (
@@ -79,10 +72,10 @@ export function Footer() {
                   href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-gray-800 dark:bg-gray-900 rounded-full flex items-center justify-center hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
-                  aria-label="WhatsApp"
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border border-gray-700 bg-[#1e2938] text-gray-300 transition-colors hover:border-[#9ab0c7] hover:text-[#9ab0c7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
+                  aria-label="Chat on WhatsApp"
                 >
-                  <MessageCircle className="w-5 h-5" />
+                  <WhatsAppIcon aria-hidden="true" className="h-6 w-6" />
                 </a>
               )}
               {profile.github && (
@@ -90,10 +83,10 @@ export function Footer() {
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-gray-800 dark:bg-gray-900 rounded-full flex items-center justify-center hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
-                  aria-label="GitHub"
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border border-gray-700 bg-[#1e2938] text-gray-300 transition-colors hover:border-[#9ab0c7] hover:text-[#9ab0c7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
+                  aria-label="View GitHub Profile"
                 >
-                  <Github className="w-5 h-5" />
+                  <GitHubIcon aria-hidden="true" className="h-6 w-6" />
                 </a>
               )}
               {profile.linkedin && (
@@ -101,18 +94,18 @@ export function Footer() {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-gray-800 dark:bg-gray-900 rounded-full flex items-center justify-center hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
-                  aria-label="LinkedIn"
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border border-gray-700 bg-[#1e2938] text-gray-300 transition-colors hover:border-[#9ab0c7] hover:text-[#9ab0c7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
+                  aria-label="View LinkedIn Profile"
                 >
-                  <Linkedin className="w-5 h-5" />
+                  <LinkedInIcon aria-hidden="true" className="h-6 w-6" />
                 </a>
               )}
             </div>
           </div>
 
           <div className="border-t border-gray-800 dark:border-gray-900 mt-8 pt-8 text-center">
-            <p className="text-gray-400 text-sm" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
-              © {new Date().getFullYear()} Muhammad Ahmed. All rights reserved.
+            <p className="text-gray-400 text-sm" style={{ fontFamily: "var(--font-manrope), sans-serif" }}>
+              © {new Date().getFullYear()} ahmeddecodes. All rights reserved.
             </p>
           </div>
         </div>

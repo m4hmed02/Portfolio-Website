@@ -158,10 +158,10 @@ module.exports = mongoose.model('Product', productSchema);`
           transition={{ duration: 0.6 }}
           className="max-w-5xl mx-auto"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-white" style={{ fontFamily: "var(--font-playfair), serif" }}>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-white" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
             Code Quality
           </h2>
-          <p className="text-lg text-gray-400 text-center mb-12" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
+          <p className="text-lg text-gray-400 text-center mb-12" style={{ fontFamily: "var(--font-manrope), sans-serif" }}>
             Clean, maintainable, and production-ready code
           </p>
 
@@ -176,7 +176,7 @@ module.exports = mongoose.model('Product', productSchema);`
                     ? "bg-white text-gray-900"
                     : "bg-gray-800 text-gray-400 hover:bg-gray-700"
                 }`}
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               >
                 {tab.label}
               </button>

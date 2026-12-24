@@ -7,7 +7,6 @@ import { SkillsSection } from "./components/Skills";
 import { Statistics } from "./components/Statistics";
 import { Services } from "./components/Services";
 import { ProjectsWithFilter } from "./components/ProjectsWithFilter";
-import { CodeShowcase } from "./components/CodeShowcase";
 import { Timeline } from "./components/Timeline";
 import { Certifications } from "./components/Certifications";
 import { Testimonials } from "./components/Testimonials";
@@ -27,7 +26,7 @@ export default async function HomePage() {
   const personId = `${SITE_URL}/#person`;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
+    <div className="min-h-screen bg-stone-50 dark:bg-[#111827] transition-colors duration-300">
       <ScrollProgress />
       <header>
         <Navbar />
@@ -40,7 +39,6 @@ export default async function HomePage() {
         <Services />
         <ProjectsWithFilter initialProjects={projects} />
         <Certifications />
-        <CodeShowcase />
         <Timeline />
         <Contact />
         <Testimonials initialTestimonials={testimonials} />

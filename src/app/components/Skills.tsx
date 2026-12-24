@@ -46,7 +46,7 @@ export function SkillsSection({
   const skillMap = Object.fromEntries(skills.map((s) => [s.name, s]));
 
   return (
-    <section id="skills" className="py-20 bg-white dark:bg-gray-900">
+    <section id="skills" className="py-20 bg-white dark:bg-[#111827]">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -57,13 +57,13 @@ export function SkillsSection({
         >
           <h2
             className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white"
-            style={{ fontFamily: "var(--font-playfair), serif" }}
+            style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
           >
             Technologies &amp; Tools
           </h2>
           <p
             className="text-lg text-gray-600 dark:text-gray-400 text-center mb-12"
-            style={{ fontFamily: "var(--font-inter), sans-serif" }}
+            style={{ fontFamily: "var(--font-manrope), sans-serif" }}
           >
             My technical toolkit for building modern web applications
           </p>
@@ -82,10 +82,10 @@ export function SkillsSection({
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.35, delay: index * 0.04 }}
-                  whileHover={{ scale: 1.12, y: -4 }}
+                  whileHover={{ scale: 1.02 }}
                 >
                   <div
-                    className="bg-blue-600 flex items-center gap-2 px-6 py-3 rounded-full text-white shadow-md hover:shadow-lg transition-shadow duration-300"
+                    className="bg-stone-100 dark:bg-[#192231] border border-stone-200 dark:border-gray-700 flex items-center gap-2 px-5 py-2.5 rounded-xl text-gray-800 dark:text-gray-200 transition-colors duration-200"
                   >
                     {iconUrl && (
                       <Image
@@ -101,7 +101,7 @@ export function SkillsSection({
                     )}
                     <span
                       style={{
-                        fontFamily: "var(--font-inter), sans-serif",
+                        fontFamily: "var(--font-manrope), sans-serif",
                         fontWeight: 600,
                       }}
                     >

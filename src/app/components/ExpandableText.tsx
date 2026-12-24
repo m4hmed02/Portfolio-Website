@@ -1,0 +1,92 @@
+"use client";
+
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+
+type ExpandableTextProps = {
+  text: string;
+  lines: 3 | 4 | 5;
+  className: string;
+  containerClassName?: string;
+  expandedClassName?: string;
+  style?: CSSProperties;
+};
+
+const lineClampClasses = {
+  3: "line-clamp-3",
+  4: "line-clamp-4",
+  5: "line-clamp-5",
+};
+
+export function ExpandableText({
+  text,
+  lines,
+  className,
+  containerClassName = "",
+  expandedClassName = "",
+  style,
+}: ExpandableTextProps) {
+  const [expanded, setExpanded] = useState(false);
+  const [canExpand, setCanExpand] = useState(false);
+  const visibleTextRef = useRef<HTMLParagraphElement>(null);
+  const measureTextRef = useRef<HTMLParagraphElement>(null);
+  const textId = useId();
+
+  useEffect(() => {
+    const measureOverflow = () => {
+      const measureElement = measureTextRef.current;
+      const visibleElement = visibleTextRef.current;
+      if (!measureElement || !visibleElement) return;
+
+      const lineHeight = Number.parseFloat(window.getComputedStyle(measureElement).lineHeight);
+      const collapsedHeight = Number.isNaN(lineHeight)
+        ? visibleElement.clientHeight
+        : lineHeight * lines;
+      setCanExpand(measureElement.scrollHeight > collapsedHeight + 1);
+    };
+
+    measureOverflow();
+    const resizeObserver = new ResizeObserver(measureOverflow);
+    const container = measureTextRef.current?.parentElement;
+    if (container) resizeObserver.observe(container);
+    window.addEventListener("resize", measureOverflow);
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", measureOverflow);
+    };
+  }, [lines, text]);
+
+  return (
+    <>
+      <div className={`relative ${containerClassName}`}>
+        <p
+          ref={visibleTextRef}
+          id={textId}
+          className={`${className} ${expanded ? expandedClassName : lineClampClasses[lines]}`}
+          style={style}
+        >
+          {text}
+        </p>
+        <p
+          ref={measureTextRef}
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-0 invisible ${className}`}
+          style={style}
+        >
+          {text}
+        </p>
+      </div>
+      {canExpand && (
+        <button
+          type="button"
+          aria-controls={textId}
+          aria-expanded={expanded}
+          onClick={() => setExpanded((value) => !value)}
+          className="mt-2 inline-flex items-center text-sm font-semibold text-[#426b91] underline-offset-4 transition-colors hover:text-[#355875] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#426b91] dark:text-[#9ab0c7] dark:hover:text-white"
+        >
+          {expanded ? "Show less" : "Show more"}
+        </button>
+      )}
+    </>
+  );
+}

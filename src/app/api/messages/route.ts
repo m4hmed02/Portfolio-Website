@@ -2,12 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Message from "@/models/Message";
 import { checkAdminAuth } from "@/lib/auth";
+import { CONTACT_REASONS } from "@/lib/contact-reasons";
 
 // POST /api/messages — Public: submit a contact message
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, email, message } = body;
+    const { name, email, reason, message } = body;
 
     if (!name || !email || !message) {
       return NextResponse.json(
@@ -22,8 +23,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid email address." }, { status: 400 });
     }
 
+    if (reason !== undefined && !CONTACT_REASONS.includes(reason)) {
+      return NextResponse.json({ error: "Invalid contact reason." }, { status: 400 });
+    }
+
     await connectDB();
-    const saved = await Message.create({ name, email, message });
+    const saved = await Message.create({ name, email, reason, message });
     return NextResponse.json({ success: true, id: saved._id }, { status: 201 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
