@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "PASTE_GOOGLE_SEARCH_CONSOLE_VERIFICATION_TOKEN_HERE",
+    google: "Kmt0hdbfA2OxN0ni2lhKSXgZJo3IVgOz5aTuqFzIz-Q",
   },
   openGraph: {
     type: "website",
