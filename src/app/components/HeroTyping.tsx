@@ -40,16 +40,16 @@ export function HeroTyping() {
 
   return (
     <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-stone-50 dark:bg-[#111827]">
-      <div className="container mx-auto px-6 pt-10 pb-16 sm:pt-28 sm:pb-20 relative z-10">
+      <div className="container mx-auto px-6 pt-4 pb-16 sm:pt-28 sm:pb-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-4 text-gray-900 dark:text-stone-100" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
+            <h1 className="text-5xl sm:text-5xl md:text-7xl font-bold mb-4 text-gray-900 dark:text-stone-100" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
               Muhammad Ahmed<br />
-              <span className="text-2xl sm:text-2xl md:text-3xl leading-tight text-[#426b91] dark:text-[#9ab0c7]">
+              <span className="text-3xl sm:text-2xl md:text-3xl leading-tight text-[#426b91] dark:text-[#9ab0c7]">
                 Turning Business{" "}
                 <br className="sm:hidden" />
                 Challenges into{" "}

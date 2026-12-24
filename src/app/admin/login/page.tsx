@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <main className="admin-shell relative flex min-h-screen items-center justify-center overflow-hidden bg-stone-50 p-4 text-gray-900 dark:bg-[#111827] dark:text-white">
+    <main className="admin-shell relative flex min-h-screen items-center justify-center overflow-hidden bg-stone-50 text-gray-900 dark:bg-[#111827] dark:text-white">
       <div className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-[#9ab0c7]/20 blur-3xl" />
       <div className="pointer-events-none absolute -right-36 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#426b91]/15 blur-3xl" />
 
@@ -56,7 +56,7 @@ export default function AdminLoginPage() {
         {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
       </button>
 
-      <section className="relative z-10 w-full max-w-md rounded-3xl border border-stone-200 bg-white p-6 shadow-[0_24px_70px_-35px_rgba(15,23,42,0.35)] dark:border-gray-700 dark:bg-[#192231] sm:p-9">
+      <section className="relative z-10 w-full min-h-screen flex flex-col justify-center p-6 bg-white dark:bg-[#111827] sm:min-h-fit sm:max-w-md sm:rounded-3xl sm:border sm:border-stone-200 sm:bg-white sm:p-9 sm:shadow-[0_24px_70px_-35px_rgba(15,23,42,0.35)] dark:sm:border-gray-700 dark:sm:bg-[#192231]">
         <Link href="/" aria-label="Go to ahmeddecodes home" className="inline-flex rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#426b91]">
           <Image
             src={theme === "dark" ? "/brand-logo-dark.svg" : "/brand-logo-light.svg"}

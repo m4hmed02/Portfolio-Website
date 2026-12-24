@@ -234,7 +234,7 @@ export default function AdminDashboardPage() {
             width={150}
             height={26}
             sizes="150px"
-            className="h-auto w-28 object-contain ml-3"
+            className="h-auto w-36 object-contain ml-3"
           />
         </div>
 
