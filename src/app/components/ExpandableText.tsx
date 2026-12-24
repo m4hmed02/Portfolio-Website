@@ -9,6 +9,8 @@ type ExpandableTextProps = {
   containerClassName?: string;
   expandedClassName?: string;
   style?: CSSProperties;
+  /** When true, clamping and the Show more button are disabled on md screens and above (768px+). */
+  mobileOnly?: boolean;
 };
 
 const lineClampClasses = {
@@ -24,15 +26,34 @@ export function ExpandableText({
   containerClassName = "",
   expandedClassName = "",
   style,
+  mobileOnly = false,
 }: ExpandableTextProps) {
   const [expanded, setExpanded] = useState(false);
   const [canExpand, setCanExpand] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const visibleTextRef = useRef<HTMLParagraphElement>(null);
   const measureTextRef = useRef<HTMLParagraphElement>(null);
   const textId = useId();
 
   useEffect(() => {
+    const mdBreakpoint = 768;
+
+    const checkViewport = () => {
+      setIsDesktop(window.innerWidth >= mdBreakpoint);
+    };
+
+    checkViewport();
+    window.addEventListener("resize", checkViewport);
+    return () => window.removeEventListener("resize", checkViewport);
+  }, []);
+
+  useEffect(() => {
     const measureOverflow = () => {
+      if (mobileOnly && isDesktop) {
+        setCanExpand(false);
+        return;
+      }
+
       const measureElement = measureTextRef.current;
       const visibleElement = visibleTextRef.current;
       if (!measureElement || !visibleElement) return;
@@ -54,7 +75,9 @@ export function ExpandableText({
       resizeObserver.disconnect();
       window.removeEventListener("resize", measureOverflow);
     };
-  }, [lines, text]);
+  }, [lines, text, mobileOnly, isDesktop]);
+
+  const shouldClamp = !(mobileOnly && isDesktop);
 
   return (
     <>
@@ -62,7 +85,7 @@ export function ExpandableText({
         <p
           ref={visibleTextRef}
           id={textId}
-          className={`${className} ${expanded ? expandedClassName : lineClampClasses[lines]}`}
+          className={`${className} ${shouldClamp && !expanded ? lineClampClasses[lines] : expandedClassName}`}
           style={style}
         >
           {text}

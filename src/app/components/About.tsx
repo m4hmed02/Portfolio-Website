@@ -46,6 +46,7 @@ export function About() {
             lines={3}
             className="text-lg text-gray-600 dark:text-gray-400 text-center mb-12 max-w-3xl mx-auto"
             style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+            mobileOnly
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
