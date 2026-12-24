@@ -2,7 +2,6 @@
 
 import { motion } from "motion/react";
 import { Cloud, Laptop, Monitor, Smartphone } from "lucide-react";
-import { ExpandableText } from "./ExpandableText";
 
 export function About() {
   const skills = [
@@ -41,13 +40,12 @@ export function About() {
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 dark:text-white" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
             About Me
           </h2>
-          <ExpandableText
-            text="Ready to turn your idea into something real? I build polished mobile, web, desktop, and SaaS products that solve business challenges and create better customer experiences. You can expect a clear process, proactive communication, and dependable delivery from kickoff to launch."
-            lines={3}
+          <p
             className="text-lg text-gray-600 dark:text-gray-400 text-center mb-12 max-w-3xl mx-auto"
             style={{ fontFamily: "var(--font-manrope), sans-serif" }}
-            mobileOnly
-          />
+          >
+            Ready to turn your idea into something real? I build polished mobile, web, desktop, and SaaS products that solve business challenges and create better customer experiences. You can expect a clear process, proactive communication, and dependable delivery from kickoff to launch.
+          </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {skills.map((skill, index) => (
