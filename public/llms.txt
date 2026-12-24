@@ -1,6 +1,15 @@
 # Muhammad Ahmed (ahmeddecodes)
 
-Portfolio of Muhammad Ahmed, a full-stack MERN and mobile app developer based in Islamabad, Pakistan.
+Custom web apps, mobile apps, SaaS products, and desktop software built for businesses.
+Based in Islamabad, Pakistan. Available for clients worldwide.
+
+## What I build
+- Custom web applications for businesses
+- Mobile apps (Android, React Native)
+- SaaS products and subscription platforms
+- E-commerce websites and stores
+- Desktop applications
+- API development and third-party integrations
 
 ## Profiles
 - Website: https://ahmeddecodes.vercel.app/
@@ -9,5 +18,4 @@ Portfolio of Muhammad Ahmed, a full-stack MERN and mobile app developer based in
 - X: https://x.com/_mahmed_02
 
 ## Projects
-Project pages are listed in the site's sitemap at https://ahmeddecodes.vercel.app/sitemap.xml.
-Case-study fields that have not been supplied are marked as placeholders on their project pages.
+Project case studies are listed in the site's sitemap at https://ahmeddecodes.vercel.app/sitemap.xml.
