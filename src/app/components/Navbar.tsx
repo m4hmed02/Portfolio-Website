@@ -2,14 +2,15 @@
 
 import { motion } from "motion/react";
 import { useState, useEffect } from "react";
-import { Menu, X, Moon, Sun } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useTheme } from "./ThemeContext";
+import { ThemeToggle } from "./ThemeToggle";
 import Image from "next/image";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,7 +31,7 @@ export function Navbar() {
   const navItems = [
     { label: "Home", href: "hero" },
     { label: "About", href: "about" },
-    { label: "Skills", href: "skills" },
+    { label: "How I Work", href: "how-i-work" },
     { label: "Projects", href: "projects" },
     { label: "Contact", href: "contact" },
     { label: "Testimonials", href: "testimonials" },
@@ -44,7 +45,7 @@ export function Navbar() {
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${isScrolled ? "bg-stone-50/95 dark:bg-[#111827]/95 border-b border-stone-200 dark:border-gray-800" : "bg-transparent"
         }`}
     >
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between sm:justify-around h-20">
           {/* Logo */}
           <a
@@ -53,7 +54,7 @@ export function Navbar() {
               e.preventDefault();
               scrollToSection("hero");
             }}
-            className="flex items-center"
+            className="flex shrink-0 items-center"
             aria-label="Home"
           >
             <Image
@@ -62,7 +63,7 @@ export function Navbar() {
               width={180}
               height={31}
               sizes="180px"
-              className="object-contain"
+              className="w-40 object-contain sm:w-[180px]"
             />
           </a>
 
@@ -82,24 +83,12 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg bg-stone-100 dark:bg-[#192231] hover:bg-stone-200 dark:hover:bg-[#202d3f] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-300"
-              aria-label="Toggle theme"
-            >
-              {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5 text-yellow-400" />}
-            </button>
+            <ThemeToggle />
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-4">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg bg-stone-100 dark:bg-[#192231] hover:bg-stone-200 dark:hover:bg-[#202d3f] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-300"
-              aria-label="Toggle theme"
-            >
-              {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5 text-yellow-400" />}
-            </button>
+          <div className="md:hidden flex items-center gap-3">
+            <ThemeToggle />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-expanded={isMobileMenuOpen}

@@ -5,13 +5,13 @@ import Image from "next/image";
 import {
   ExternalLink,
   Github,
-  ChevronLeft,
-  ChevronRight,
+  ChevronDown,
+  ChevronUp,
   Loader2,
   Layers,
   Star,
 } from "lucide-react";
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState } from "react";
 import { formatGoogleDriveUrl } from "@/lib/gdrive";
 import type { ProjectData } from "@/lib/portfolio-data";
 import { ExpandableText } from "./ExpandableText";
@@ -66,14 +66,13 @@ function ProjectCard({ project }: { project: Project }) {
       className="flex flex-col h-full bg-white dark:bg-[#192231] rounded-3xl border border-stone-200 dark:border-gray-700 overflow-hidden group shadow-sm hover:shadow-xl hover:border-[#9ab0c7] dark:hover:border-[#426b91] transition-all duration-200"
     >
       {/* Thumbnail */}
-      <div className="relative h-52 overflow-hidden bg-gradient-to-br from-stone-100 to-blue-50 dark:from-[#202d3f] dark:to-[#111827] flex-shrink-0">
+      <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-stone-100 to-blue-50 dark:from-[#202d3f] dark:to-[#111827] flex-shrink-0">
         <ProjectImage src={project.thumbnailUrl} alt={project.title} />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
 
         {/* Featured badge */}
         {project.featured && (
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-amber-400/95 text-white rounded-full shadow-sm">
-            <Star className="w-3 h-3" />
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-white/70 bg-white/90 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[#355875] shadow-md backdrop-blur-sm">
+            <Star className="w-3 h-3 fill-current" />
             Featured
           </span>
         )}
@@ -98,6 +97,7 @@ function ProjectCard({ project }: { project: Project }) {
         <ExpandableText
           text={project.description}
           lines={3}
+          moreBelow
           className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed"
           style={{ fontFamily: "var(--font-manrope), sans-serif" }}
         />
@@ -120,19 +120,19 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="flex-1" />
 
         {/* Action buttons */}
-        <div className="flex gap-3 pt-2">
+        <div className="flex gap-2 pt-2 sm:gap-3">
           {project.demoUrl ? (
             <a
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#426b91] hover:bg-[#355875] text-white rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-lg"
+              className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-[#426b91] px-2.5 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#355875] hover:shadow-lg sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
             >
               <ExternalLink className="w-4 h-4" />
               Live Demo
             </a>
           ) : (
-            <div className="flex-1 flex items-center justify-center px-4 py-2.5 bg-stone-50 dark:bg-[#111827] text-gray-400 dark:text-gray-500 rounded-xl text-sm font-medium border border-dashed border-stone-200 dark:border-gray-700">
+            <div className="flex min-h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-xl border border-dashed border-stone-200 bg-stone-50 px-2.5 py-2 text-xs font-medium text-gray-400 dark:border-gray-700 dark:bg-[#111827] dark:text-gray-500 sm:px-4 sm:py-2.5 sm:text-sm">
               Demo soon
             </div>
           )}
@@ -141,13 +141,13 @@ function ProjectCard({ project }: { project: Project }) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-[#202d3f] text-gray-900 dark:text-white rounded-xl text-sm font-semibold border border-stone-200 dark:border-gray-700 hover:bg-stone-50 dark:hover:bg-[#28374b] hover:border-[#9ab0c7] transition-all duration-200"
+              className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl border border-stone-200 bg-white px-2.5 py-2 text-xs font-semibold text-gray-900 transition-all duration-200 hover:border-[#9ab0c7] hover:bg-stone-50 dark:border-gray-700 dark:bg-[#202d3f] dark:text-white dark:hover:bg-[#28374b] sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
             >
               <Github className="w-4 h-4" />
               Code
             </a>
           ) : (
-            <div className="flex-1 flex items-center justify-center px-4 py-2.5 bg-stone-50 dark:bg-[#111827] text-gray-400 dark:text-gray-500 rounded-xl text-sm font-medium border border-dashed border-stone-200 dark:border-gray-700">
+            <div className="flex min-h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-xl border border-dashed border-stone-200 bg-stone-50 px-2.5 py-2 text-xs font-medium text-gray-400 dark:border-gray-700 dark:bg-[#111827] dark:text-gray-500 sm:px-4 sm:py-2.5 sm:text-sm">
               Private
             </div>
           )}
@@ -165,22 +165,7 @@ export function ProjectsWithFilter({
 }) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [projects] = useState<Project[]>(initialProjects);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [dragStart, setDragStart] = useState(0);
-  const hasDragged = useRef(false);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [visibleCount, setVisibleCount] = useState(2);
-
-  useEffect(() => {
-    const update = () => {
-      if (window.innerWidth < 640) setVisibleCount(1);
-      else if (window.innerWidth < 1280) setVisibleCount(2);
-      else setVisibleCount(3);
-    };
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
+  const [showAll, setShowAll] = useState(false);
 
   const filters = [
     { id: "all", label: "All Projects" },
@@ -195,57 +180,15 @@ export function ProjectsWithFilter({
           (p) => p.category?.toLowerCase() === activeFilter.toLowerCase()
         );
 
-  // Reset carousel when filter changes
+  // Collapse the grid when the selected category changes.
   const handleFilter = (id: string) => {
     setActiveFilter(id);
-    setCurrentIndex(0);
+    setShowAll(false);
   };
 
-  const maxIndex = Math.max(0, filteredProjects.length - visibleCount);
-
-  const goPrev = useCallback(() => setCurrentIndex((i) => Math.max(0, i - 1)), []);
-  const goNext = useCallback(
-    () => setCurrentIndex((i) => Math.min(maxIndex, i + 1)),
-    [maxIndex]
-  );
-
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") goPrev();
-      if (e.key === "ArrowRight") goNext();
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [goPrev, goNext]);
-
-  const handlePointerDown = (e: React.PointerEvent) => {
-    setDragStart(e.clientX);
-    hasDragged.current = false;
-  };
-
-  const handlePointerMove = (e: React.PointerEvent) => {
-    if (e.buttons === 0) return;
-    if (Math.abs(e.clientX - dragStart) > 8) {
-      hasDragged.current = true;
-    }
-  };
-
-  const handlePointerUp = (e: React.PointerEvent) => {
-    if (!hasDragged.current) return;
-    const delta = dragStart - e.clientX;
-    if (Math.abs(delta) > 40) {
-      if (delta > 0) goNext();
-      else goPrev();
-    }
-    hasDragged.current = false;
-  };
-
-  const handleClick = (e: React.MouseEvent) => {
-    if (hasDragged.current) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  };
+  const visibleProjects = showAll
+    ? filteredProjects
+    : filteredProjects.slice(0, 3);
 
   return (
     <section
@@ -313,87 +256,36 @@ export function ProjectsWithFilter({
             </div>
           )}
 
-          {/* Carousel */}
+          {/* Projects grid */}
           {filteredProjects.length > 0 && (
             <>
-              {/* Track */}
-              <div className="overflow-hidden rounded-2xl">
-                <div
-                  ref={trackRef}
-                  className="flex gap-6 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] select-none cursor-grab active:cursor-grabbing"
-                  style={{
-                    transform: `translateX(calc(-${currentIndex} * (100% / ${visibleCount}) - ${currentIndex} * (24px / ${visibleCount})))`,
-                  }}
-                  onPointerDown={handlePointerDown}
-                  onPointerMove={handlePointerMove}
-                  onPointerUp={handlePointerUp}
-                  onPointerCancel={() => { hasDragged.current = false; }}
-                  onClick={handleClick}
-                >
-                  {filteredProjects.map((project) => (
-                    <div
-                      key={project._id}
-                      className="flex-shrink-0"
-                      style={{
-                        width: `calc((100% - ${visibleCount - 1} * 24px) / ${visibleCount})`,
-                      }}
-                    >
-                      <ProjectCard project={project} />
-                    </div>
-                  ))}
-                </div>
+              <div
+                id="project-grid"
+                className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                {visibleProjects.map((project) => (
+                  <ProjectCard key={project._id} project={project} />
+                ))}
               </div>
 
-              {/* Bottom row — dots centered, arrows right */}
-              <div className="flex items-center justify-between mt-10">
-                {/* Left spacer to balance arrows width */}
-                <div className="w-8 flex-shrink-0 sm:w-24" />
-
-                {/* Dots */}
-                <div className="flex items-center gap-2">
-                  {filteredProjects.length > visibleCount &&
-                    Array.from({ length: maxIndex + 1 }).map((_, i) => (
-                      <button
-                        key={i}
-                        onClick={() => setCurrentIndex(i)}
-                        aria-label={`Go to slide ${i + 1}`}
-                        className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                          i === currentIndex
-                            ? "bg-[#426b91] dark:bg-[#9ab0c7] w-8"
-                            : "w-2.5 bg-gray-300 dark:bg-gray-700 hover:bg-[#9ab0c7] dark:hover:bg-[#426b91]"
-                        }`}
-                      />
-                    ))}
-                </div>
-
-                {/* Arrows */}
-                <div className="w-24 flex-shrink-0 flex items-center justify-end gap-2">
+              {filteredProjects.length > 3 && (
+                <div className="mt-10 flex justify-center">
                   <button
-                    onClick={goPrev}
-                    disabled={currentIndex === 0}
-                    aria-label="Previous project"
-                    className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 shadow-sm ${
-                      currentIndex === 0
-                        ? "border-gray-200 dark:border-gray-800 text-gray-300 dark:text-gray-700 cursor-not-allowed bg-white dark:bg-gray-800"
-                        : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-[#192231] hover:bg-[#426b91] hover:text-white hover:border-[#426b91] dark:hover:bg-[#426b91] dark:hover:text-white hover:scale-105 cursor-pointer"
-                    }`}
+                    type="button"
+                    aria-expanded={showAll}
+                    aria-controls="project-grid"
+                    onClick={() => setShowAll((current) => !current)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#426b91] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#355875] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#426b91] dark:focus-visible:outline-blue-300"
                   >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <button
-                    onClick={goNext}
-                    disabled={currentIndex >= maxIndex}
-                    aria-label="Next project"
-                    className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 shadow-sm ${
-                      currentIndex >= maxIndex
-                        ? "border-gray-200 dark:border-gray-800 text-gray-300 dark:text-gray-700 cursor-not-allowed bg-white dark:bg-gray-800"
-                        : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 bg-white dark:bg-[#192231] hover:bg-[#426b91] hover:text-white hover:border-[#426b91] dark:hover:bg-[#426b91] dark:hover:text-white hover:scale-105 cursor-pointer"
-                    }`}
-                  >
-                    <ChevronRight className="w-5 h-5" />
+                    {showAll ? "See Less" : "See More"}
+                    {showAll ? (
+                      <ChevronUp aria-hidden="true" className="h-4 w-4" />
+                    ) : (
+                      <ChevronDown aria-hidden="true" className="h-4 w-4" />
+                    )}
                   </button>
                 </div>
-              </div>
+              )}
             </>
           )}
         </motion.div>

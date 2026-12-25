@@ -4,8 +4,7 @@ import { LoadingAnimation } from "./components/LoadingAnimation";
 import { Navbar } from "./components/Navbar";
 import { HeroTyping } from "./components/HeroTyping";
 import { About } from "./components/About";
-import { SkillsSection } from "./components/Skills";
-import { Statistics } from "./components/Statistics";
+import { HowIWork } from "./components/HowIWork";
 import { Services } from "./components/Services";
 import { ProjectsWithFilter } from "./components/ProjectsWithFilter";
 import { Timeline } from "./components/Timeline";
@@ -23,9 +22,8 @@ export default function App() {
         <Navbar />
         <HeroTyping />
         <About />
-        <SkillsSection />
-        <Statistics />
         <Services />
+        <HowIWork />
         <ProjectsWithFilter />
         <Timeline />
         <Certifications />

@@ -4,16 +4,18 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { User, KeyRound, AlertCircle, ArrowRight, ArrowLeft, Moon, ShieldCheck, Sun } from "lucide-react";
+import { User, KeyRound, AlertCircle, ArrowRight, ArrowLeft, ShieldCheck } from "lucide-react";
 import { useTheme } from "../../components/ThemeContext";
+import { ThemeToggle } from "../../components/ThemeToggle";
 
 export default function AdminLoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isRedirecting, setIsRedirecting] = useState(false);
   const router = useRouter();
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,11 +35,10 @@ export default function AdminLoginPage() {
         throw new Error(data.error || "Login failed");
       }
 
-      router.push("/admin");
-      router.refresh();
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
+      setIsRedirecting(true);
+      router.replace("/admin");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Login failed. Please try again.");
       setLoading(false);
     }
   };
@@ -47,14 +48,29 @@ export default function AdminLoginPage() {
       <div className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-[#9ab0c7]/20 blur-3xl" />
       <div className="pointer-events-none absolute -right-36 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#426b91]/15 blur-3xl" />
 
-      <button
-        type="button"
-        onClick={toggleTheme}
-        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-        className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-xl border border-stone-200 bg-white text-gray-600 shadow-sm transition-colors hover:bg-stone-100 dark:border-gray-700 dark:bg-[#192231] dark:text-gray-300 dark:hover:bg-[#202d3f] sm:right-6 sm:top-6"
-      >
-        {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-      </button>
+      {isRedirecting && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed inset-0 z-30 flex items-center justify-center bg-stone-50/90 px-6 text-center backdrop-blur-sm dark:bg-[#111827]/90"
+        >
+          <div className="flex items-center gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-xl dark:border-gray-700 dark:bg-[#192231]">
+            <span className="h-7 w-7 shrink-0 animate-spin rounded-full border-[3px] border-[#426b91] border-t-transparent dark:border-[#9ab0c7] dark:border-t-transparent" />
+            <span className="text-left">
+              <span className="block font-semibold text-gray-900 dark:text-white">
+                Opening your dashboard
+              </span>
+              <span className="mt-1 block text-sm text-gray-500 dark:text-gray-400">
+                Your sign-in was successful.
+              </span>
+            </span>
+          </div>
+        </div>
+      )}
+
+      <div className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6">
+        <ThemeToggle />
+      </div>
 
       <section className="relative z-10 w-full min-h-screen flex flex-col justify-center p-6 bg-white dark:bg-[#111827] sm:min-h-fit sm:max-w-md sm:rounded-3xl sm:border sm:border-stone-200 sm:bg-white sm:p-9 sm:shadow-[0_24px_70px_-35px_rgba(15,23,42,0.35)] dark:sm:border-gray-700 dark:sm:bg-[#192231]">
         <Link href="/" aria-label="Go to ahmeddecodes home" className="inline-flex rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#426b91]">
@@ -133,7 +149,10 @@ export default function AdminLoginPage() {
             className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#426b91] px-4 py-3 font-semibold text-white shadow-sm transition-all hover:bg-[#355875] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#426b91] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? (
-              <span className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent" />
+              <>
+                <span className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                {isRedirecting ? "Opening dashboard..." : "Signing in..."}
+              </>
             ) : (
               <>
                 Sign In <ArrowRight className="w-4 h-4" />

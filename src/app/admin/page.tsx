@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
   FolderGit2, Cpu, LogOut, ExternalLink, CheckCircle2, AlertCircle,
-  Inbox, MessageSquareQuote, UserCog, GitBranch, Moon, Sun, Menu, X,
+  Inbox, MessageSquareQuote, UserCog, GitBranch, Menu, X, BarChart3,
 } from "lucide-react";
 import { useTheme } from "../components/ThemeContext";
+import { ThemeToggle } from "../components/ThemeToggle";
 import ProjectsTab from "./components/ProjectsTab";
 import SkillsTab from "./components/SkillsTab";
 import TestimonialsTab from "./components/TestimonialsTab";
@@ -15,17 +16,19 @@ import MessagesTab from "./components/MessagesTab";
 import ProfileTab from "./components/ProfileTab";
 import JourneyTab, { JourneyItemData } from "./components/JourneyTab";
 import CertificationsTab from "./components/CertificationsTab";
+import VisitorAnalyticsTab from "./components/VisitorAnalyticsTab";
 import { ProjectItem, SkillItem, MessageItem, TestimonialItem, AlertState, CertificationItem } from "./components/types";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const [activeTab, setActiveTab] = useState<
-    "projects" | "skills" | "testimonials" | "certifications" | "messages" | "journey" | "profile"
+    "projects" | "skills" | "testimonials" | "certifications" | "messages" | "journey" | "profile" | "visitors"
   >("projects");
   const [loading, setLoading] = useState(true);
   const [authChecking, setAuthChecking] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const [projects, setProjects] = useState<ProjectItem[]>([]);
   const [skills, setSkills] = useState<SkillItem[]>([]);
@@ -36,20 +39,7 @@ export default function AdminDashboardPage() {
 
   const [alert, setAlert] = useState<AlertState | null>(null);
 
-  useEffect(() => { checkAuth(); }, []);
-
-  const checkAuth = async () => {
-    try {
-      const res = await fetch("/api/auth/check");
-      if (!res.ok) { router.push("/admin/login"); return; }
-      setAuthChecking(false);
-      fetchData();
-    } catch {
-      router.push("/admin/login");
-    }
-  };
-
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoading(true);
     try {
       const [projRes, skillRes, msgRes, testRes, journeyRes, certRes] = await Promise.all([
@@ -71,11 +61,43 @@ export default function AdminDashboardPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    const checkAuth = async () => {
+      try {
+        const res = await fetch("/api/auth/check");
+        if (!res.ok) {
+          if (active) router.replace("/admin/login");
+          return;
+        }
+        if (!active) return;
+        setAuthChecking(false);
+        void fetchData();
+      } catch {
+        if (active) router.replace("/admin/login");
+      }
+    };
+
+    void checkAuth();
+    return () => {
+      active = false;
+    };
+  }, [fetchData, router]);
 
   const handleLogout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/admin/login");
+    setIsLoggingOut(true);
+    try {
+      const res = await fetch("/api/auth/logout", { method: "POST" });
+      if (!res.ok) throw new Error("Logout request failed.");
+      router.replace("/admin/login");
+    } catch (error) {
+      console.error("Logout failed.", error);
+      setIsLoggingOut(false);
+      setAlert({ type: "error", text: "Unable to log out. Please try again." });
+    }
   };
 
   const navItems = [
@@ -85,6 +107,7 @@ export default function AdminDashboardPage() {
     { key: "testimonials",   icon: <MessageSquareQuote className="w-4 h-4 flex-shrink-0" />, label: "Testimonials",    count: testimonials.length },
     { key: "certifications", icon: <CheckCircle2 className="w-4 h-4 flex-shrink-0" />,       label: "Certifications",  count: certifications.length },
     { key: "messages",       icon: <Inbox className="w-4 h-4 flex-shrink-0" />,              label: "Messages",        count: null },
+    { key: "visitors",       icon: <BarChart3 className="w-4 h-4 flex-shrink-0" />,         label: "Visitors",        count: null },
     { key: "profile",        icon: <UserCog className="w-4 h-4 flex-shrink-0" />,            label: "Profile Settings",count: null },
   ] as const;
 
@@ -145,14 +168,7 @@ export default function AdminDashboardPage() {
       <div className="flex-shrink-0 border-t border-stone-200 dark:border-gray-700 p-3 flex flex-col gap-2">
         {/* Theme toggle + View Site in a row */}
         <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 bg-white/60 text-gray-600 transition-colors hover:bg-stone-100 dark:border-gray-700 dark:bg-[#202d3f] dark:text-gray-300 dark:hover:bg-[#29394e]"
-          >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
+          <ThemeToggle />
           <a
             href="/"
             target="_blank"
@@ -167,12 +183,24 @@ export default function AdminDashboardPage() {
 
         {/* Logout */}
         <button
+          type="button"
           onClick={handleLogout}
+          disabled={isLoggingOut}
+          aria-busy={isLoggingOut}
           aria-label="Logout"
-          className="w-full text-xs font-medium text-red-600 hover:text-red-700 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 dark:bg-red-950/30 dark:border-red-900/60 dark:text-red-300 dark:hover:bg-red-950/50 transition-all cursor-pointer"
+          className="w-full text-xs font-medium text-red-600 hover:text-red-700 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 dark:bg-red-950/30 dark:border-red-900/60 dark:text-red-300 dark:hover:bg-red-950/50 transition-all cursor-pointer disabled:cursor-wait disabled:opacity-70"
         >
-          <LogOut className="w-3.5 h-3.5" />
-          Logout
+          {isLoggingOut ? (
+            <>
+              <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
+              Signing out...
+            </>
+          ) : (
+            <>
+              <LogOut className="w-3.5 h-3.5" />
+              Logout
+            </>
+          )}
         </button>
       </div>
     </div>
@@ -193,6 +221,25 @@ export default function AdminDashboardPage() {
   /* ── Main layout ────────────────────────────────────────────────────── */
   return (
     <div className="admin-shell flex min-h-screen bg-stone-50 text-gray-800 dark:bg-[#111827] dark:text-gray-200">
+      {isLoggingOut && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-stone-50/90 px-6 text-center backdrop-blur-sm dark:bg-[#111827]/90"
+        >
+          <div className="flex items-center gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-xl dark:border-gray-700 dark:bg-[#192231]">
+            <span className="h-7 w-7 shrink-0 animate-spin rounded-full border-[3px] border-[#426b91] border-t-transparent dark:border-[#9ab0c7] dark:border-t-transparent" />
+            <span className="text-left">
+              <span className="block font-semibold text-gray-900 dark:text-white">
+                Signing you out
+              </span>
+              <span className="mt-1 block text-sm text-gray-500 dark:text-gray-400">
+                Securing your admin session...
+              </span>
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* Mobile overlay */}
       {sidebarOpen && (
@@ -262,6 +309,7 @@ export default function AdminDashboardPage() {
           {activeTab === "testimonials"   && <TestimonialsTab   testimonials={testimonials} loading={loading} fetchData={fetchData} setAlert={setAlert} />}
           {activeTab === "certifications" && <CertificationsTab certifications={certifications} loading={loading} fetchData={fetchData} setAlert={setAlert} />}
           {activeTab === "messages"       && <MessagesTab       messages={messages} setMessages={setMessages} loading={loading} setAlert={setAlert} />}
+          {activeTab === "visitors"       && <VisitorAnalyticsTab />}
           {activeTab === "profile"        && <ProfileTab        setAlert={setAlert} />}
         </main>
       </div>

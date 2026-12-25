@@ -54,7 +54,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-16 py-12 md:py-10 lg:py-8 bg-stone-50 dark:bg-[#111827]">
+    <section id="contact" className="scroll-mt-16 pt-6 pb-12 md:py-10 lg:py-8 bg-stone-50 dark:bg-[#111827]">
       <div className="container mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -63,7 +63,7 @@ export function Contact() {
           transition={{ duration: 0.6 }}
           className="max-w-6xl mx-auto"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center text-gray-900 dark:text-white mb-3 md:mb-4 text-balance" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
+          <h2 className="text-[2rem] sm:text-4xl md:text-5xl font-bold text-center text-gray-900 dark:text-white mb-3 md:mb-4 text-balance" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
             Ready to bring your idea to life?
           </h2>
           <p className="text-base md:text-lg text-center text-gray-600 dark:text-gray-400 mb-7 md:mb-8 max-w-2xl mx-auto" style={{ fontFamily: "var(--font-manrope), sans-serif" }}>

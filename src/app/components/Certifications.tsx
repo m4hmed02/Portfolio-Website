@@ -9,6 +9,7 @@ import {
   ZoomIn,
   ChevronLeft,
   ChevronRight,
+  FileText,
   BadgeCheck,
   Loader2,
 } from "lucide-react";
@@ -329,9 +330,9 @@ function CertCard({
             e.stopPropagation();
             onView();
           }}
-          className="mt-3 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#426b91] hover:bg-[#355875] text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#426b91]"
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#426b91] bg-[#426b91] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:border-[#355875] hover:bg-[#355875] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#426b91]"
         >
-          <ZoomIn className="w-3.5 h-3.5" />
+          <FileText aria-hidden="true" className="h-4 w-4" />
           View Certificate
         </button>
       </div>
@@ -547,11 +548,8 @@ export function Certifications() {
                 </div>
               </div>
 
-              {/* Bottom row — dots centered, arrows right, mt-10 gap from cards */}
+              {/* Bottom row — dots left, arrows right */}
               <div className="flex items-center justify-between mt-10">
-                {/* Left spacer so dots sit truly centered */}
-                <div className="w-8 flex-shrink-0 sm:w-24" />
-
                 {/* Dot indicators */}
                 <div className="flex items-center gap-2">
                   {certifications.length > visibleCount &&

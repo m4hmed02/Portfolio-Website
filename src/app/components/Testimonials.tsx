@@ -6,7 +6,15 @@ import { Star, Quote, ChevronLeft, ChevronRight, Send, Loader2 } from "lucide-re
 import { useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
 import type { TestimonialData } from "@/lib/portfolio-data";
+import { REVIEW_PROJECT_TYPES } from "@/lib/testimonial-types";
 import { ExpandableText } from "./ExpandableText";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
 
 interface Testimonial {
   _id?: string;
@@ -82,6 +90,7 @@ export function Testimonials({
   const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState("");
   const [comment, setComment] = useState("");
+  const [reviewType, setReviewType] = useState("");
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
 
@@ -112,13 +121,19 @@ export function Testimonials({
       const res = await fetch("/api/testimonials", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ clientName: name, review: comment, rating }),
+        body: JSON.stringify({
+          clientName: name,
+          review: comment,
+          rating,
+          reviewType,
+        }),
       });
 
       if (res.ok) {
         toast.success("Thank you for your review!");
         setName("");
         setComment("");
+        setReviewType("");
         setRating(5);
         setIsFormOpen(false);
         fetchTestimonials(); // Refresh
@@ -179,101 +194,7 @@ export function Testimonials({
             >
               What clients and project partners say about working with me.
             </p>
-            <div className="mt-8">
-              <button
-                onClick={() => setIsFormOpen(!isFormOpen)}
-                className="inline-flex items-center gap-2 bg-[#426b91] hover:bg-[#355875] text-white px-6 py-2.5 rounded-xl font-medium transition-colors duration-200 shrink-0 cursor-pointer"
-              >
-                {isFormOpen ? "Cancel Review" : "Leave a Review"}
-              </button>
-            </div>
           </div>
-
-          <AnimatePresence>
-            {isFormOpen && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="overflow-hidden mb-16"
-              >
-                <div className="bg-stone-50 dark:bg-[#192231] p-8 rounded-2xl border border-stone-200 dark:border-gray-700 max-w-2xl mx-auto">
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">Share Your Experience</h3>
-                  <form onSubmit={handleSubmitReview} className="space-y-6 text-left">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Rating</label>
-                      <div className="flex gap-1">
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <button
-                            key={star}
-                            type="button"
-                            onClick={() => setRating(star)}
-                            onMouseEnter={() => setHoverRating(star)}
-                            onMouseLeave={() => setHoverRating(0)}
-                            className="focus:outline-none transition-transform hover:scale-110 cursor-pointer"
-                          >
-                            <Star
-                              className={`w-8 h-8 ${
-                                star <= (hoverRating || rating)
-                                  ? "fill-amber-400 text-amber-400"
-                                  : "fill-gray-200 text-gray-200 dark:fill-gray-700 dark:text-gray-600"
-                              } transition-colors`}
-                            />
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Name</label>
-                      <input
-                        type="text"
-                        id="name"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="John Doe"
-                        className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#111827] border border-stone-300 dark:border-gray-700 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-colors dark:text-white"
-                        required
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="comment" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Review</label>
-                      <textarea
-                        id="comment"
-                        value={comment}
-                        onChange={(e) => setComment(e.target.value)}
-                        placeholder="Your thoughts..."
-                        rows={4}
-                        className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#111827] border border-stone-300 dark:border-gray-700 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-colors resize-none dark:text-white"
-                        required
-                      />
-                    </div>
-
-                    <div className="flex justify-end">
-                      <button
-                        type="submit"
-                        disabled={submitting}
-                        className="flex items-center gap-2 bg-[#426b91] hover:bg-[#355875] text-white px-8 py-3 rounded-xl font-medium transition-colors duration-200 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
-                      >
-                        {submitting ? (
-                          <>
-                            <Loader2 className="w-5 h-5 animate-spin" />
-                            Submitting...
-                          </>
-                        ) : (
-                          <>
-                            <Send className="w-5 h-5" />
-                            Submit
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </form>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
 
           {/* Testimonial Card Slider */}
           <div 
@@ -293,7 +214,6 @@ export function Testimonials({
                   transition={{ duration: 0.28, ease: "easeOut" }}
                   className="w-full min-h-[520px] sm:min-h-[420px] flex flex-col overflow-hidden bg-white dark:bg-[#192231] p-6 sm:p-8 md:p-12 rounded-3xl border border-stone-200 dark:border-gray-700 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.28)] relative"
                 >
-                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#426b91] via-blue-400 to-[#9ab0c7]" />
                 <div className="absolute top-6 right-6 md:top-8 md:right-8 w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center">
                   <Quote aria-hidden="true" className="w-6 h-6 md:w-7 md:h-7 text-[#426b91] dark:text-[#9ab0c7]" />
                 </div>
@@ -321,7 +241,7 @@ export function Testimonials({
                 <ExpandableText
                   text={current.review}
                   lines={5}
-                  containerClassName="flex-1 mb-8"
+                  moreBelow
                   expandedClassName="max-h-44 overflow-y-auto"
                   className="text-lg md:text-xl text-gray-800 dark:text-gray-100 leading-relaxed font-medium"
                   style={{ fontFamily: "var(--font-manrope), sans-serif" }}
@@ -336,6 +256,8 @@ export function Testimonials({
                     {current.platform}
                   </span>
                 </div>
+
+                <div className="flex-1" aria-hidden="true" />
 
                 {/* Author info */}
                 <div className="flex items-center gap-4 border-t border-stone-200 dark:border-gray-700 pt-5">
@@ -412,6 +334,168 @@ export function Testimonials({
               </div>
             </div>
           </div>
+
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              aria-expanded={isFormOpen}
+              aria-controls="review-form"
+              onClick={() => setIsFormOpen((open) => !open)}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#426b91] px-6 py-3 font-semibold text-white shadow-md shadow-blue-900/10 transition-all hover:-translate-y-0.5 hover:bg-[#355875] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#426b91]"
+            >
+              {isFormOpen ? "Close review form" : "Leave a Review"}
+            </button>
+          </div>
+
+          <AnimatePresence>
+            {isFormOpen && (
+              <motion.div
+                id="review-form"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                className="overflow-hidden"
+              >
+                <div className="relative mx-auto mt-8 max-w-2xl overflow-hidden rounded-3xl border border-[#9ab0c7]/50 bg-white p-5 shadow-xl shadow-blue-900/5 sm:p-8 dark:border-gray-700 dark:bg-[#192231]">
+                  <div className="mb-7 text-center sm:text-left">
+                    <h3
+                      className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white"
+                      style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+                    >
+                      Share your experience
+                    </h3>
+                    <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                      Tell visitors what we worked on and how the experience went.
+                    </p>
+                  </div>
+
+                  <form onSubmit={handleSubmitReview} className="space-y-5 text-left">
+                    <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 dark:border-gray-700 dark:bg-[#111827]">
+                      <div className="mb-3 flex items-center justify-between gap-3">
+                        <label className="text-sm font-semibold text-gray-800 dark:text-gray-200">
+                          Your rating
+                        </label>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                          {rating} out of 5
+                        </span>
+                      </div>
+                      <div className="flex gap-1" role="group" aria-label="Choose a rating">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <button
+                            key={star}
+                            type="button"
+                            aria-label={`${star} star${star === 1 ? "" : "s"}`}
+                            aria-pressed={rating === star}
+                            onClick={() => setRating(star)}
+                            onMouseEnter={() => setHoverRating(star)}
+                            onMouseLeave={() => setHoverRating(0)}
+                            className="rounded-md p-1 transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#426b91]"
+                          >
+                            <Star
+                              className={`h-7 w-7 sm:h-8 sm:w-8 ${
+                                star <= (hoverRating || rating)
+                                  ? "fill-amber-400 text-amber-400"
+                                  : "fill-gray-200 text-gray-200 dark:fill-gray-700 dark:text-gray-600"
+                              } transition-colors`}
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="name" className="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">
+                          Your name
+                        </label>
+                        <input
+                          type="text"
+                          id="name"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="John Doe"
+                          autoComplete="name"
+                          className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-[#426b91] focus:ring-2 focus:ring-[#426b91]/20 dark:border-gray-700 dark:bg-[#111827] dark:text-white"
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="reviewType" className="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">
+                          What was the project for?
+                        </label>
+                        <Select
+                          name="reviewType"
+                          value={reviewType}
+                          onValueChange={setReviewType}
+                          required
+                        >
+                          <SelectTrigger
+                            id="reviewType"
+                            className="h-12 data-[size=default]:h-12 rounded-xl border-stone-200 bg-stone-50 px-4 text-gray-900 shadow-sm transition-all focus-visible:border-[#426b91] focus-visible:ring-4 focus-visible:ring-[#426b91]/10 dark:border-gray-700 dark:bg-[#111827] dark:text-white"
+                            style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+                          >
+                            <SelectValue placeholder="Select a project type" />
+                          </SelectTrigger>
+                          <SelectContent
+                            position="popper"
+                            align="start"
+                            sideOffset={8}
+                            className="w-[var(--radix-select-trigger-width)] min-w-[var(--radix-select-trigger-width)] rounded-2xl border border-stone-200 bg-white p-1.5 text-gray-900 shadow-xl shadow-slate-900/15 dark:border-gray-700 dark:bg-[#192231] dark:text-white dark:shadow-black/40"
+                          >
+                            {REVIEW_PROJECT_TYPES.map((type) => (
+                              <SelectItem
+                                key={type}
+                                value={type}
+                                className="cursor-pointer rounded-xl px-3 py-2.5 text-sm text-gray-700 focus:bg-blue-50 focus:text-[#355875] dark:text-gray-200 dark:focus:bg-[#202d3f] dark:focus:text-white"
+                              >
+                                {type}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="comment" className="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">
+                        Your review
+                      </label>
+                      <textarea
+                        id="comment"
+                        value={comment}
+                        onChange={(e) => setComment(e.target.value)}
+                        placeholder="What did you value about working together?"
+                        rows={4}
+                        className="w-full resize-y rounded-xl border border-stone-300 bg-white px-4 py-3 text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-[#426b91] focus:ring-2 focus:ring-[#426b91]/20 dark:border-gray-700 dark:bg-[#111827] dark:text-white"
+                        required
+                      />
+                    </div>
+
+                    <div className="flex justify-end pt-1">
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#426b91] px-6 py-3 font-semibold text-white shadow-md shadow-blue-900/10 transition-colors hover:bg-[#355875] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+                      >
+                        {submitting ? (
+                          <>
+                            <Loader2 className="h-5 w-5 animate-spin" />
+                            Submitting...
+                          </>
+                        ) : (
+                          <>
+                            <Send className="h-5 w-5" />
+                            Submit review
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       </div>
     </section>

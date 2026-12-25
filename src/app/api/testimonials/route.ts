@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
+import { REVIEW_PROJECT_TYPES } from "@/lib/testimonial-types";
 import Testimonial from "@/models/Testimonial";
 import { checkAdminAuth } from "@/lib/auth";
 
@@ -18,7 +19,17 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { clientName, clientRole, clientAvatarUrl, projectName, platform, rating, review, featured } = body;
+    const {
+      clientName,
+      clientRole,
+      clientAvatarUrl,
+      projectName,
+      platform,
+      rating,
+      review,
+      reviewType,
+      featured,
+    } = body;
 
     if (!clientName || !review) {
       return NextResponse.json({ error: "Name and review are required." }, { status: 400 });
@@ -26,10 +37,23 @@ export async function POST(req: NextRequest) {
 
     // Check if the request is from an admin
     const isAuthenticated = await checkAdminAuth();
+
+    if (
+      !isAuthenticated &&
+      (typeof reviewType !== "string" ||
+        !REVIEW_PROJECT_TYPES.some((type) => type === reviewType))
+    ) {
+      return NextResponse.json(
+        { error: "Please choose what kind of project your review is about." },
+        { status: 400 }
+      );
+    }
     
     // If not authenticated, we treat it as a public review
     const finalRole = isAuthenticated && clientRole ? clientRole : "Guest User";
-    const finalProject = isAuthenticated && projectName ? projectName : "Public Review";
+    const finalProject = isAuthenticated
+      ? projectName || "Public Review"
+      : reviewType;
     const finalPlatform = isAuthenticated && platform ? platform : "Website";
     const finalFeatured = isAuthenticated && featured !== undefined ? Boolean(featured) : false;
 

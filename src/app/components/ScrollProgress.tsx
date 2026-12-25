@@ -11,9 +11,14 @@ export function ScrollProgress() {
   });
 
   return (
-    <motion.div
-      className="fixed top-0 left-0 right-0 h-1 bg-blue-600 origin-left z-[60]"
-      style={{ scaleX }}
-    />
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-[#426b91]/10 transition-colors dark:bg-[#9ab0c7]/10"
+    >
+      <motion.div
+        className="h-full origin-left bg-gradient-to-r from-[#355875] via-[#426b91] to-[#9ab0c7] shadow-[0_0_8px_rgba(66,107,145,0.45)] dark:shadow-[0_0_8px_rgba(154,176,199,0.4)]"
+        style={{ scaleX }}
+      />
+    </div>
   );
 }

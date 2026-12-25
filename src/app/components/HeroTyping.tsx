@@ -6,7 +6,6 @@ import EmailIcon from "@mui/icons-material/Email";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import { TypeAnimation } from 'react-type-animation';
 import { useEffect, useState } from "react";
 import { getPublicProfile } from "@/lib/profile-client";
 
@@ -40,48 +39,20 @@ export function HeroTyping() {
 
   return (
     <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-stone-50 dark:bg-[#111827]">
-      <div className="container mx-auto px-6 pt-4 pb-16 sm:pt-28 sm:pb-20 relative z-10">
+      <div className="container mx-auto px-6 pt-24 pb-16 sm:pt-28 sm:pb-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-5xl sm:text-5xl md:text-7xl font-bold mb-4 text-gray-900 dark:text-stone-100" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
-              Muhammad Ahmed<br />
-              <span className="text-3xl sm:text-2xl md:text-3xl leading-tight text-[#426b91] dark:text-[#9ab0c7]">
-                Turning Business{" "}
-                <br className="sm:hidden" />
-                Challenges into{" "}
-                <br className="sm:hidden" />
+            <h1 className="text-[1.7rem] sm:text-5xl md:text-6xl lg:text-7xl leading-tight font-bold mb-4 text-gray-900 dark:text-stone-100 text-balance" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
+              <span className="block sm:inline">Turning Business</span>{" "}
+              <span className="block sm:inline">Challenges into</span>{" "}
+              <span className="block text-[#426b91] dark:text-[#9ab0c7] sm:inline">
                 Digital Solutions
               </span>
             </h1>
-          </motion.div>
-
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-2 h-16 sm:h-20 flex items-center justify-center"
-          >
-            <TypeAnimation
-              sequence={[
-                'Web, Mobile & Desktop Applications',
-                2000,
-                'Turning Ideas into Working Software',
-                2000,
-                'Digital Products for Real Business Needs',
-                2000,
-                'Building Tools That Make Work Easier',
-                2000,
-              ]}
-              wrapper="p"
-              speed={50}
-              className="w-full max-w-full text-balance text-center text-lg sm:text-xl md:text-3xl text-gray-700 dark:text-gray-300"
-              style={{ fontFamily: "var(--font-manrope), sans-serif", fontWeight: 600, display: "block" }}
-              repeat={Infinity}
-            />
           </motion.div>
 
           <motion.div

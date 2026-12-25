@@ -11,6 +11,7 @@ type ExpandableTextProps = {
   style?: CSSProperties;
   /** When true, clamping and the Show more button are disabled on md screens and above (768px+). */
   mobileOnly?: boolean;
+  moreBelow?: boolean;
 };
 
 const lineClampClasses = {
@@ -27,6 +28,7 @@ export function ExpandableText({
   expandedClassName = "",
   style,
   mobileOnly = false,
+  moreBelow = false,
 }: ExpandableTextProps) {
   const [expanded, setExpanded] = useState(false);
   const [canExpand, setCanExpand] = useState(false);
@@ -78,6 +80,22 @@ export function ExpandableText({
   }, [lines, text, mobileOnly, isDesktop]);
 
   const shouldClamp = !(mobileOnly && isDesktop);
+  const moreBelowVisible = moreBelow && canExpand && shouldClamp;
+  const toggleButton = (
+    <button
+      type="button"
+      aria-controls={textId}
+      aria-expanded={expanded}
+      onClick={() => setExpanded((value) => !value)}
+      className={`inline-flex items-center text-sm font-semibold text-[#426b91] underline-offset-4 transition-colors hover:text-[#355875] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#426b91] dark:text-[#9ab0c7] dark:hover:text-white ${
+        moreBelowVisible
+          ? "mt-1 mb-4"
+          : "mt-2"
+      }`}
+    >
+      {expanded ? "Show less" : "Show more"}
+    </button>
+  );
 
   return (
     <>
@@ -90,6 +108,7 @@ export function ExpandableText({
         >
           {text}
         </p>
+        {moreBelowVisible && toggleButton}
         <p
           ref={measureTextRef}
           aria-hidden="true"
@@ -99,17 +118,7 @@ export function ExpandableText({
           {text}
         </p>
       </div>
-      {canExpand && (
-        <button
-          type="button"
-          aria-controls={textId}
-          aria-expanded={expanded}
-          onClick={() => setExpanded((value) => !value)}
-          className="mt-2 inline-flex items-center text-sm font-semibold text-[#426b91] underline-offset-4 transition-colors hover:text-[#355875] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#426b91] dark:text-[#9ab0c7] dark:hover:text-white"
-        >
-          {expanded ? "Show less" : "Show more"}
-        </button>
-      )}
+      {canExpand && !moreBelowVisible && toggleButton}
     </>
   );
 }

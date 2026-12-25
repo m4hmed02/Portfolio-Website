@@ -3,6 +3,7 @@ import { Manrope, Space_Grotesk } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import "./globals.css";
 import { ThemeProvider } from "./components/ThemeContext";
+import { VisitorTracker } from "./components/VisitorTracker";
 import { SITE_URL } from "@/lib/seo";
 
 const manrope = Manrope({
@@ -103,7 +104,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#111827",
+  themeColor: "#faf9f6",
 };
 
 export default function RootLayout({
@@ -114,12 +115,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${manrope.variable} ${spaceGrotesk.variable}`}
+      className={`${manrope.variable} ${spaceGrotesk.variable}`}
       suppressHydrationWarning
     >
       <body className={manrope.className} suppressHydrationWarning>
         <MotionConfig reducedMotion="user">
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <VisitorTracker />
+            {children}
+          </ThemeProvider>
         </MotionConfig>
       </body>
     </html>

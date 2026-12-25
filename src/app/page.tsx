@@ -3,8 +3,7 @@ import { ScrollProgress } from "./components/ScrollProgress";
 import { Navbar } from "./components/Navbar";
 import { HeroTyping } from "./components/HeroTyping";
 import { About } from "./components/About";
-import { SkillsSection } from "./components/Skills";
-import { Statistics } from "./components/Statistics";
+import { HowIWork } from "./components/HowIWork";
 import { Services } from "./components/Services";
 import { ProjectsWithFilter } from "./components/ProjectsWithFilter";
 import { Timeline } from "./components/Timeline";
@@ -12,15 +11,14 @@ import { Certifications } from "./components/Certifications";
 import { Testimonials } from "./components/Testimonials";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
-import { getProjects, getSkills, getTestimonials } from "@/lib/portfolio-data";
+import { getProjects, getTestimonials } from "@/lib/portfolio-data";
 import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [projects, skills, testimonials] = await Promise.all([
+  const [projects, testimonials] = await Promise.all([
     getProjects(),
-    getSkills(),
     getTestimonials(),
   ]);
   const personId = `${SITE_URL}/#person`;
@@ -34,9 +32,8 @@ export default async function HomePage() {
       </header>
       <main id="main-content">
         <About />
-        <SkillsSection initialSkills={skills} />
-        <Statistics />
         <Services />
+        <HowIWork />
         <ProjectsWithFilter initialProjects={projects} />
         <Certifications />
         <Timeline />
