@@ -51,7 +51,7 @@ export default async function HomePage() {
               name: "Muhammad Ahmed",
               alternateName: "ahmeddecodes",
               jobTitle: "Software Developer & Digital Solutions Consultant",
-              description: "Muhammad Ahmed builds custom web apps, mobile apps, SaaS products, and desktop software for businesses in Pakistan. He turns business challenges into working digital products.",
+              description: "Muhammad Ahmed builds custom websites, mobile apps, and business software to solve real challenges, streamline operations, and help businesses grow.",
               url: SITE_URL,
               image: `${SITE_URL}/opengraph-image`,
               sameAs: [
@@ -86,7 +86,7 @@ export default async function HomePage() {
               "@type": "ProfessionalService",
               "@id": `${SITE_URL}/#service`,
               name: "ahmeddecodes — Custom Software Development",
-              description: "Custom web apps, mobile apps, SaaS products, and desktop software built for businesses in Pakistan and worldwide.",
+              description: "Custom websites, mobile apps, and business software built to solve real challenges, streamline operations, and help businesses grow.",
               url: SITE_URL,
               founder: { "@id": personId },
               areaServed: ["Pakistan", "Worldwide"],

@@ -306,10 +306,10 @@ export function Testimonials({
                       setSlideDirection(index >= activeIndex ? 1 : -1);
                       setActiveIndex(index);
                     }}
-                    className={`h-2.5 rounded-full transition-all duration-300 ${
+                    className={`h-2.5 w-2.5 rounded-full transition-colors duration-300 ${
                       index === activeIndex
-                        ? "bg-[#426b91] dark:bg-[#9ab0c7] w-8"
-                        : "bg-gray-300 dark:bg-gray-700 hover:bg-[#9ab0c7] dark:hover:bg-[#426b91] w-2.5"
+                        ? "bg-[#426b91] dark:bg-[#9ab0c7]"
+                        : "bg-gray-300 dark:bg-gray-700 hover:bg-[#9ab0c7] dark:hover:bg-[#426b91]"
                     }`}
                     aria-label={`Go to testimonial ${index + 1}`}
                   />
